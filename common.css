@@ -259,6 +259,42 @@ small{font-size:12.5px}
 .story p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.65}
 .story p b{color:var(--ink)}
 
+/* ---------- 실제 고객 후기 사진 갤러리 ---------- */
+.review-rail{
+  display:flex;gap:10px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  padding:2px 18px 12px;
+  margin:0 -18px;
+  scroll-padding-left:18px;
+}
+.review-rail::-webkit-scrollbar{display:none}
+.review-card{
+  position:relative;flex:0 0 auto;margin:0;
+  scroll-snap-align:center;
+  border-radius:16px;overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.review-card img{
+  display:block;
+  height:clamp(240px,72vw,330px);
+  width:auto;max-width:none;
+  background:#fff;
+}
+.review-card figcaption{
+  position:absolute;left:9px;bottom:9px;
+  font-family:var(--display);font-size:11px;line-height:1;
+  color:#fff;background:rgba(28,17,9,.62);
+  padding:5px 10px;border-radius:999px;
+  letter-spacing:.01em;
+}
+.review-note{font-size:11.8px;color:var(--ink-2);line-height:1.6;margin:0 0 2px;padding:0 2px}
+
 /* ---------- 아코디언 ---------- */
 details.q,details.note{
   background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -472,6 +508,8 @@ ul.num li b{display:block;color:var(--ink);font-size:14px}
   .save-pill{color:#FFE6AE}
   .fab{background:var(--orange);color:#1B1613}
   .card-link .thumb{border-color:rgba(255,255,255,.10)}
+  .review-card img{background:#141110}
+  .review-card figcaption{background:rgba(0,0,0,.66)}
 }
 
 /* ---------- 인쇄 ---------- */
