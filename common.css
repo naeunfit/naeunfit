@@ -151,6 +151,27 @@ small{font-size:12.5px}
 .hero-art .scard{width:176px}
 .hero .hero-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 
+/* ---------- 히어로 원장 사진 (비포·애프터) ---------- */
+.hero-photo{
+  position:relative;margin:14px 0 0;border-radius:18px;overflow:hidden;
+  background:#F5FFE2;border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center}
+.hero-photo figcaption{
+  position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);
+  font-family:var(--display);font-size:12px;line-height:1.2;color:#2B2118;
+  background:rgba(255,255,255,.9);border-radius:999px;padding:6px 12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.10);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hero-photo figcaption b{color:var(--stamp);font-weight:400}
+
+/* ---------- #me 원장 썸네일 ---------- */
+.me-photo{
+  float:right;width:64px;height:64px;border-radius:50%;object-fit:cover;
+  object-position:70% 16%;margin:0 0 6px 10px;border:2px solid var(--card);
+  box-shadow:var(--shadow-sm);shape-outside:circle(50%);
+}
+
 /* ---------- 스탬프 카드 목업(SVG 대체 CSS) ---------- */
 .scard{
   width:100%;padding:10px;border-radius:14px;background:var(--card);
