@@ -168,7 +168,7 @@ small{font-size:12.5px}
 /* ---------- #me 원장 썸네일 ---------- */
 .me-photo{
   float:right;width:64px;height:64px;border-radius:50%;object-fit:cover;
-  object-position:70% 16%;margin:0 0 6px 10px;border:2px solid var(--card);
+  object-position:center;margin:0 0 6px 10px;border:2px solid var(--card);
   box-shadow:var(--shadow-sm);shape-outside:circle(50%);
 }
 
