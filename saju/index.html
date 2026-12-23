@@ -440,8 +440,12 @@ input:focus, select:focus {
         <input id="inpName" type="text" placeholder="예: 김민지" autocomplete="off">
       </div>
       <div class="field full">
-        <label for="inpDate">생년월일 (양력)</label>
-        <input id="inpDate" type="date" value="1995-05-15" min="1920-01-01" max="2035-12-31">
+        <label>생년월일 (양력)</label>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;">
+          <select id="inpYear" aria-label="출생 연도"></select>
+          <select id="inpMonth" aria-label="출생 월"></select>
+          <select id="inpDay" aria-label="출생 일"></select>
+        </div>
       </div>
       <div class="field">
         <label for="inpTime">태어난 시각</label>
@@ -637,9 +641,53 @@ document.querySelectorAll('[data-gender]').forEach(btn => {
   });
 });
 
+function initDateSelects(defaultY, defaultM, defaultD) {
+  const ySel = $('inpYear');
+  const mSel = $('inpMonth');
+  const dSel = $('inpDay');
+  for (let y = 2026; y >= 1925; y--) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = `${y}년`;
+    ySel.appendChild(opt);
+  }
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement('option');
+    opt.value = m;
+    opt.textContent = `${m}월`;
+    mSel.appendChild(opt);
+  }
+  ySel.value = String(defaultY);
+  mSel.value = String(defaultM);
+  syncDays(defaultD);
+  ySel.addEventListener('change', () => syncDays(Number(dSel.value) || 1));
+  mSel.addEventListener('change', () => syncDays(Number(dSel.value) || 1));
+}
+function syncDays(keepDay) {
+  const y = Number($('inpYear').value) || 1995;
+  const m = Number($('inpMonth').value) || 1;
+  const maxD = new Date(y, m, 0).getDate();
+  const dSel = $('inpDay');
+  dSel.innerHTML = '';
+  for (let d = 1; d <= maxD; d++) {
+    const opt = document.createElement('option');
+    opt.value = d;
+    opt.textContent = `${d}일`;
+    dSel.appendChild(opt);
+  }
+  dSel.value = String(Math.min(keepDay, maxD));
+}
+function getSelectedDateStr() {
+  const y = $('inpYear').value;
+  const m = String($('inpMonth').value).padStart(2, '0');
+  const d = String($('inpDay').value).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+initDateSelects(1995, 5, 15);
+
 $('calcBtn').addEventListener('click', () => {
   const name = $('inpName').value.trim() || '당신';
-  const dateStr = $('inpDate').value;
+  const dateStr = getSelectedDateStr();
   if (!dateStr) return;
   const timeVal = $('inpTime').value;
   const res = calcSaju(dateStr, timeVal);
