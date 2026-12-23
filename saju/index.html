@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>타고난 몸 사용설명서 | 나은핏</title>
+<meta name="description" content="사주팔자와 오행 기질로 가볍게 들여다보는 나의 타고난 에너지·식단·컨디션 리듬 리포트">
+<meta property="og:title" content="타고난 몸 사용설명서">
+<meta property="og:description" content="내 생년월일로 보는 오행 밸런스와 나한테 맞는 건강·에너지 루틴">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root {
+  --bg: #F4ECE0;
+  --bg-soft: #EDE2D2;
+  --surface: #FAF6F0;
+  --surface-2: #EFE5D7;
+  --ink: #2A2018;
+  --ink-sub: #695B4E;
+  --ink-mute: #8D7E70;
+  --line: #DCCFBE;
+  --line-strong: #C9B9A4;
+  --seal: #B84232;
+  --seal-soft: rgba(184, 66, 50, 0.10);
+
+  --wood: #3F704D;
+  --wood-bg: rgba(63, 112, 77, 0.12);
+  --fire: #C24E3B;
+  --fire-bg: rgba(194, 78, 59, 0.12);
+  --earth: #A87624;
+  --earth-bg: rgba(168, 118, 36, 0.13);
+  --metal: #59636E;
+  --metal-bg: rgba(89, 99, 110, 0.13);
+  --water: #2F5678;
+  --water-bg: rgba(47, 86, 120, 0.13);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1A1612;
+    --bg-soft: #221D18;
+    --surface: #26201B;
+    --surface-2: #2F2821;
+    --ink: #F2EAE0;
+    --ink-sub: #C4B6A8;
+    --ink-mute: #948678;
+    --line: #3C332B;
+    --line-strong: #51453A;
+    --seal: #D96552;
+    --seal-soft: rgba(217, 101, 82, 0.16);
+
+    --wood: #77B287;
+    --wood-bg: rgba(119, 178, 135, 0.16);
+    --fire: #E37966;
+    --fire-bg: rgba(227, 121, 102, 0.16);
+    --earth: #DCAC5C;
+    --earth-bg: rgba(220, 172, 92, 0.16);
+    --metal: #B4BEC8;
+    --metal-bg: rgba(180, 190, 200, 0.15);
+    --water: #7BA9D1;
+    --water-bg: rgba(123, 169, 209, 0.16);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(184,66,50,0.045) 0%, transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(63,112,77,0.045) 0%, transparent 48%);
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 16px calc(48px + env(safe-area-inset-bottom));
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1.5px solid var(--line-strong);
+  margin-bottom: 18px;
+}
+.hero-title {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.hero-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-sub);
+}
+.seal {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--seal);
+  border-radius: 6px;
+  color: var(--seal);
+  font-family: "Hahmlet", serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--seal-soft);
+  transform: rotate(-3deg);
+}
+
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin-bottom: 14px;
+}
+.sheet-title {
+  margin: 0 0 12px;
+  font-family: "Hahmlet", serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sheet-note {
+  font-size: 12.5px;
+  color: var(--ink-sub);
+  margin: -6px 0 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.field.full { grid-column: 1 / -1; }
+.field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-sub);
+}
+input, select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  appearance: none;
+}
+input:focus, select:focus {
+  border-color: var(--seal);
+  background: var(--surface);
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--bg-soft);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.seg button {
+  min-height: 36px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-sub);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg button.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.btn-primary {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: var(--seal);
+  color: #FFF8F4;
+  font-family: "Hahmlet", serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.btn-primary:active { transform: scale(0.98); }
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.pillar {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 6px;
+  text-align: center;
+}
+.pillar.is-day {
+  border: 1.5px solid var(--seal);
+}
+.pillar-pos {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.pillar-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 7px 2px;
+  margin-bottom: 6px;
+}
+.pillar-char:last-of-type { margin-bottom: 4px; }
+.hanja {
+  font-family: "Hahmlet", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.hangul {
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.god-tag {
+  font-size: 11px;
+  color: var(--ink-sub);
+  margin-top: 2px;
+  min-height: 16px;
+}
+.el-wood { background: var(--wood-bg); color: var(--wood); }
+.el-fire { background: var(--fire-bg); color: var(--fire); }
+.el-earth { background: var(--earth-bg); color: var(--earth); }
+.el-metal { background: var(--metal-bg); color: var(--metal); }
+.el-water { background: var(--water-bg); color: var(--water); }
+
+.el-rows { display: flex; flex-direction: column; gap: 9px; }
+.el-row {
+  display: grid;
+  grid-template-columns: 54px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+}
+.el-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(.22,.61,.36,1);
+}
+.el-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-sub);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gods-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.god-cell {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.god-cell.has {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+.god-name { font-size: 11.5px; color: var(--ink-sub); font-weight: 600; }
+.god-cnt { font-size: 16px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+.summary-hero {
+  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.summary-headline {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.summary-desc {
+  margin: 7px 0 0;
+  font-size: 14px;
+  color: var(--ink-sub);
+}
+
+.care-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.care-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.care-item strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+.care-item p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-sub);
+}
+
+.disclaimer {
+  font-size: 12.5px;
+  color: var(--ink-sub);
+  background: var(--bg-soft);
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-top: 10px;
+}
+.cta-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 18px;
+}
+
+.hidden { display: none !important; }
+@media (max-width: 420px) {
+  .gods-grid { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .hanja { font-size: 21px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1 class="hero-title">타고난 몸 사용설명서</h1>
+      <p class="hero-sub">사주팔자와 오행 기질로 가볍게 들여다보는 나의 에너지·식단 리듬</p>
+    </div>
+    <div class="seal" aria-hidden="true">나은<br>핏</div>
+  </header>
+
+  <section class="sheet">
+    <h2 class="sheet-title">기본 정보를 알려주세요</h2>
+    <p class="sheet-note">양력(태양력) 기준 만세력으로 풀어드려요. 음력 생일이면 양력으로 바꿔 입력해 주세요. 입력 정보는 서버에 저장되지 않아요.</p>
+    <div class="form-grid">
+      <div class="field full">
+        <label for="inpName">이름 (또는 별명)</label>
+        <input id="inpName" type="text" placeholder="예: 김민지" autocomplete="off">
+      </div>
+      <div class="field full">
+        <label for="inpDate">생년월일 (양력)</label>
+        <input id="inpDate" type="date" value="1995-05-15" min="1920-01-01" max="2035-12-31">
+      </div>
+      <div class="field">
+        <label for="inpTime">태어난 시각</label>
+        <select id="inpTime">
+          <option value="unknown">모름</option>
+          <option value="0">자시 (23:30~01:29)</option>
+          <option value="1">축시 (01:30~03:29)</option>
+          <option value="2">인시 (03:30~05:29)</option>
+          <option value="3">묘시 (05:30~07:29)</option>
+          <option value="4">진시 (07:30~09:29)</option>
+          <option value="5">사시 (09:30~11:29)</option>
+          <option value="6">오시 (11:30~13:29)</option>
+          <option value="7">미시 (13:30~15:29)</option>
+          <option value="8">신시 (15:30~17:29)</option>
+          <option value="9">유시 (17:30~19:29)</option>
+          <option value="10">술시 (19:30~21:29)</option>
+          <option value="11">해시 (21:30~23:29)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>성별</label>
+        <div class="seg" role="group" aria-label="성별">
+          <button type="button" data-gender="F" class="active">여성</button>
+          <button type="button" data-gender="M">남성</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" id="calcBtn">내 설명서 펼쳐보기</button>
+  </section>
+
+  <section id="resultWrap" class="hidden">
+    <section class="sheet">
+      <h2 class="sheet-title">
+        <span id="resHeading">사주팔자</span>
+        <span style="font-size:12.5px;font-weight:600;color:var(--ink-sub);" id="resMeta"></span>
+      </h2>
+      <div class="pillars" id="pillarsBox"></div>
+    </section>
+
+    <section class="sheet">
+      <h2 class="sheet-title">오행 밸런스</h2>
+      <div class="el-rows" id="elBars"></div>
+      <p class="summary-desc" id="elSummary" style="margin-top:12px;"></p>
+    </section>
+
+    <section class="sheet">
+      <h2 class="sheet-title">십성 분포 <span style="font-size:12px;font-weight:500;color:var(--ink-mute);" id="dayStemLabel"></span></h2>
+      <div class="gods-grid" id="godsGrid"></div>
+    </section>
+
+    <section class="sheet">
+      <h2 class="sheet-title">나의 건강 · 에너지 케어 포인트</h2>
+      <div class="summary-hero">
+        <p class="summary-headline" id="userHeadline"></p>
+        <p class="summary-desc" id="userIntro"></p>
+      </div>
+      <div class="care-list" id="careList"></div>
+      <div class="disclaimer">
+        이 설명서는 사주를 바탕으로 한 자기 이해와 생활 습관 참고용이에요. 몸에 이상이 있으면 꼭 의료진과 상담하세요.
+      </div>
+      <a class="cta-link" href="tel:01027114803">📞 나은핏 1:1 맞춤 상담 문의하기</a>
+    </section>
+  </section>
+
+  <footer class="footer">요요없는 습관코칭 나은핏</footer>
+</div>
+
+<script>
+const STEMS = ['갑','을','병','정','무','기','경','신','임','계'];
+const STEMS_H = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const STEMS_EL = ['wood','wood','fire','fire','earth','earth','metal','metal','water','water'];
+
+const BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+const BRANCHES_H = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const BRANCHES_EL = ['water','earth','wood','wood','earth','fire','fire','earth','metal','metal','earth','water'];
+const BRANCH_MAIN_STEM = [9,5,0,1,4,2,3,5,6,7,4,8];
+
+const EL_INFO = {
+  wood:  { name: '목(木)', short: '목', color: 'var(--wood)' },
+  fire:  { name: '화(火)', short: '화', color: 'var(--fire)' },
+  earth: { name: '토(土)', short: '토', color: 'var(--earth)' },
+  metal: { name: '금(金)', short: '금', color: 'var(--metal)' },
+  water: { name: '수(水)', short: '수', color: 'var(--water)' }
+};
+const EL_ORDER = ['wood','fire','earth','metal','water'];
+const TEN_GODS = ['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인'];
+
+const TERM_STARTS = [
+  [1, 6, 11], [2, 4, 0], [3, 6, 1], [4, 5, 2],
+  [5, 6, 3], [6, 6, 4], [7, 7, 5], [8, 8, 6],
+  [9, 8, 7], [10, 8, 8], [11, 7, 9], [12, 7, 10]
+];
+
+function jdn(y, m, d) {
+  const a = Math.floor((14 - m) / 12);
+  const y2 = y + 4800 - a;
+  const m2 = m + 12 * a - 3;
+  return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+}
+
+function getTenGod(dayStemIdx, targetStemIdx) {
+  const dayEl = Math.floor(dayStemIdx / 2);
+  const tgtEl = Math.floor(targetStemIdx / 2);
+  const samePol = (dayStemIdx % 2) === (targetStemIdx % 2);
+  const diff = (tgtEl - dayEl + 5) % 5;
+  if (diff === 0) return samePol ? '비견' : '겁재';
+  if (diff === 1) return samePol ? '식신' : '상관';
+  if (diff === 2) return samePol ? '편재' : '정재';
+  if (diff === 3) return samePol ? '편관' : '정관';
+  return samePol ? '편인' : '정인';
+}
+
+function calcSaju(dateStr, timeVal) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const sYear = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+  const yIdx = ((sYear - 4) % 60 + 60) % 60;
+  const yStem = yIdx % 10;
+  const yBranch = yIdx % 12;
+
+  let mOrder = 11;
+  for (let i = 0; i < TERM_STARTS.length; i++) {
+    const [tm, td, ord] = TERM_STARTS[i];
+    if (m === tm) {
+      mOrder = d >= td ? ord : (ord + 11) % 12;
+      break;
+    }
+  }
+  const mBranch = (mOrder + 2) % 12;
+  const mStem = ((yStem % 5) * 2 + 2 + mOrder) % 10;
+
+  const dIdx = ((jdn(y, m, d) + 49) % 60 + 60) % 60;
+  const dStem = dIdx % 10;
+  const dBranch = dIdx % 12;
+
+  let hourPillar = null;
+  if (timeVal !== 'unknown') {
+    const hBranch = Number(timeVal);
+    const hStem = ((dStem % 5) * 2 + hBranch) % 10;
+    hourPillar = { pos: '시주', stem: hStem, branch: hBranch, god: getTenGod(dStem, hStem) };
+  }
+
+  const pillars = [
+    hourPillar || { pos: '시주', unknown: true },
+    { pos: '일주', stem: dStem, branch: dBranch, god: '나(일간)', isDay: true },
+    { pos: '월주', stem: mStem, branch: mBranch, god: getTenGod(dStem, mStem) },
+    { pos: '년주', stem: yStem, branch: yBranch, god: getTenGod(dStem, yStem) }
+  ];
+
+  const elCounts = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+  const godCounts = {};
+  TEN_GODS.forEach(g => godCounts[g] = 0);
+
+  pillars.forEach(p => {
+    if (p.unknown) return;
+    elCounts[STEMS_EL[p.stem]]++;
+    elCounts[BRANCHES_EL[p.branch]]++;
+    if (!p.isDay) godCounts[p.god]++;
+    godCounts[getTenGod(dStem, BRANCH_MAIN_STEM[p.branch])]++;
+  });
+
+  const totalChars = hourPillar ? 8 : 6;
+  const sortedEl = [...EL_ORDER].sort((a, b) => elCounts[b] - elCounts[a]);
+  return { dateStr, timeVal, pillars, dStem, elCounts, totalChars, topEl: sortedEl[0], weakEl: sortedEl[sortedEl.length - 1], godCounts };
+}
+
+const DAY_MASTER_USER = {
+  0: { title: '큰 나무처럼 뻗는 직진 에너지 (갑목)', desc: '시작하는 힘과 추진력이 좋아서 마음먹으면 확 달려가요. 다만 몸이 신호를 보내도 참고 버티다 한 번에 지치기 쉬워요.' },
+  1: { title: '유연하게 살아남는 풀잎 에너지 (을목)', desc: '환경에 맞춰 스며드는 힘이 좋아요. 주변 분위기를 많이 타서, 혼자 딱딱하게 참기보다 편하고 기분 좋은 루틴이 오래가요.' },
+  2: { title: '환하게 비추는 태양 에너지 (병화)', desc: '열정과 에너지가 높고 분위기가 밝아요. 흥이 붙으면 놀랍게 잘하지만, 밤에 열기가 안 식어 수면·컨디션 기복이 생기기 쉬워요.' },
+  3: { title: '은은하게 오래 타는 촛불 에너지 (정화)', desc: '세심하고 집중력이 깊어요. 겉으론 차분해도 머릿속이 바빠 피로가 안쪽으로 쌓이기 쉬워서 따뜻한 회복 루틴이 꼭 필요해요.' },
+  4: { title: '듬직하게 품어주는 산 에너지 (무토)', desc: '버티는 힘과 포용력이 커요. 웬만해선 흔들리지 않지만, 한 번 정체되면 몸도 마음도 무거워져 가벼운 순환 리듬이 중요해요.' },
+  5: { title: '부드럽게 길러내는 밭 에너지 (기토)', desc: '현실적이고 꼼꼼하게 챙기는 성향이에요. 남 챙기다 정작 내 밥·수면을 뒤로 미루기 쉬워 작은 자기 돌봄 루틴이 잘 맞아요.' },
+  6: { title: '단단하고 선명한 원석 에너지 (경금)', desc: '결단력과 기준이 뚜렷해요. 애매한 건 싫어하고 납득되면 바로 실행하는 스타일이라, 심플하고 확실한 수치·규칙이 편해요.' },
+  7: { title: '섬세하게 빛나는 보석 에너지 (신금)', desc: '미적 감각과 예민함이 뛰어나요. 작은 불편함이나 첨가물·컨디션 변화에도 금방 반응해, 깔끔하고 정돈된 관리가 잘 맞아요.' },
+  8: { title: '크게 흐르는 바다 에너지 (임수)', desc: '생각이 넓고 융통성이 좋아요. 에너지 순환이 빠를 땐 최고지만, 밤늦게까지 생각이 안 멈추면 붓기·피로로 바로 드러나요.' },
+  9: { title: '맑게 스며드는 단비 에너지 (계수)', desc: '눈치가 빠르고 공감력이 좋아요. 스트레스를 조용히 삼키는 편이라, 차분한 수분·휴식 리듬으로 속을 데워주는 게 좋아요.' }
+};
+
+const EL_CARE = {
+  wood:  { strong: '간·근육 긴장, 어깨 뭉침이 오기 쉬워 가벼운 스트레칭과 저녁 이완 루틴이 좋아요.', weak: '아침 시동이 느려지기 쉬워 가벼운 산책·따뜻한 물·초록 채소로 흐름을 깨워 보세요.' },
+  fire:  { strong: '열감이 위로 떠서 밤잠이 얕아지거나 입맛이 확 당기기 쉬워요. 저녁 카페인·야식을 줄이는 게 핵심이에요.', weak: '손발이 차고 에너지가 금방 식기 쉬워 따뜻한 차·아침 단백질·가벼운 유산소로 온기를 채워 보세요.' },
+  earth: { strong: '소화·붓기·몸이 무거운 느낌을 받기 쉬워요. 저녁 식사 간격을 조금 비우고 잘 씹어 먹는 습관이 효과적이에요.', weak: '불규칙한 식사로 에너지가 출렁이기 쉬워, 끼니 시간을 정해두고 소화 편한 단단한 한 끼가 좋아요.' },
+  metal: { strong: '스스로 기준이 높아 긴장·피부·호흡기 건조가 오기 쉬워요. 80점만 해도 성공이라고 풀어주는 게 좋아요.', weak: '마무리 힘이나 루틴 지속력이 약해질 수 있어, 눈앞에 보이는 작은 체크표(물·수면)가 큰 도움이 돼요.' },
+  water: { strong: '냉기·수면 지연·아랫배 무거움을 느끼기 쉬워요. 몸을 데우는 따뜻한 수분과 햇빛 쬐기가 잘 맞아요.', weak: '갈증·수면 부족이 컨디션 저하로 바로 와요. 의식적으로 따뜻한 물을 조금씩 자주 마시는 게 좋아요.' }
+};
+
+const $ = id => document.getElementById(id);
+
+document.querySelectorAll('[data-gender]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-gender]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+$('calcBtn').addEventListener('click', () => {
+  const name = $('inpName').value.trim() || '당신';
+  const dateStr = $('inpDate').value;
+  if (!dateStr) return;
+  const timeVal = $('inpTime').value;
+  const res = calcSaju(dateStr, timeVal);
+
+  $('resultWrap').classList.remove('hidden');
+  const timeLabel = res.timeVal === 'unknown' ? '시각 모름' : $('inpTime').options[Number(res.timeVal) + 1].text.split(' ')[0];
+  $('resHeading').textContent = `${name} 님의 사주팔자`;
+  $('resMeta').textContent = `${res.dateStr} · ${timeLabel}`;
+
+  $('pillarsBox').innerHTML = res.pillars.map(p => {
+    if (p.unknown) {
+      return `
+        <div class="pillar">
+          <div class="pillar-pos">${p.pos}</div>
+          <div class="pillar-char" style="background:var(--bg-soft);color:var(--ink-mute);">
+            <span class="hanja">?</span><span class="hangul">모름</span>
+          </div>
+          <div class="pillar-char" style="background:var(--bg-soft);color:var(--ink-mute);">
+            <span class="hanja">?</span><span class="hangul">모름</span>
+          </div>
+          <div class="god-tag">—</div>
+        </div>`;
+    }
+    const sEl = STEMS_EL[p.stem];
+    const bEl = BRANCHES_EL[p.branch];
+    return `
+      <div class="pillar ${p.isDay ? 'is-day' : ''}">
+        <div class="pillar-pos">${p.pos}</div>
+        <div class="pillar-char el-${sEl}">
+          <span class="hanja">${STEMS_H[p.stem]}</span>
+          <span class="hangul">${STEMS[p.stem]} · ${EL_INFO[sEl].short}</span>
+        </div>
+        <div class="pillar-char el-${bEl}">
+          <span class="hanja">${BRANCHES_H[p.branch]}</span>
+          <span class="hangul">${BRANCHES[p.branch]} · ${EL_INFO[bEl].short}</span>
+        </div>
+        <div class="god-tag">${p.god}</div>
+      </div>`;
+  }).join('');
+
+  $('elBars').innerHTML = EL_ORDER.map(el => {
+    const cnt = res.elCounts[el];
+    const pct = Math.round((cnt / res.totalChars) * 100);
+    return `
+      <div class="el-row">
+        <div class="el-label"><span class="dot" style="background:${EL_INFO[el].color};"></span>${EL_INFO[el].name}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(pct, cnt ? 6 : 0)}%;background:${EL_INFO[el].color};"></div></div>
+        <div class="el-val">${cnt}개 · ${pct}%</div>
+      </div>`;
+  }).join('');
+
+  const topName = EL_INFO[res.topEl].name;
+  const weakName = EL_INFO[res.weakEl].name;
+  const weakZero = res.elCounts[res.weakEl] === 0;
+  $('elSummary').textContent = `가장 두드러지는 기운은 ${topName}이고, ${weakZero ? `비어 있는 기운은 ${weakName}` : `상대적으로 약한 기운은 ${weakName}`}이에요. (${res.totalChars}글자 기준)`;
+
+  $('dayStemLabel').textContent = `일간: ${STEMS[res.dStem]}(${STEMS_H[res.dStem]})`;
+  $('godsGrid').innerHTML = TEN_GODS.map(g => {
+    const c = res.godCounts[g] || 0;
+    return `
+      <div class="god-cell ${c ? 'has' : ''}">
+        <div class="god-name">${g}</div>
+        <div class="god-cnt">${c}</div>
+      </div>`;
+  }).join('');
+
+  const dm = DAY_MASTER_USER[res.dStem];
+  $('userHeadline').textContent = dm.title;
+  $('userIntro').textContent = dm.desc;
+  $('careList').innerHTML = `
+    <div class="care-item">
+      <strong>강한 기운 관리 · ${topName}</strong>
+      <p>${EL_CARE[res.topEl].strong}</p>
+    </div>
+    <div class="care-item">
+      <strong>보완할 기운 케어 · ${weakName}</strong>
+      <p>${EL_CARE[res.weakEl].weak}</p>
+    </div>
+    <div class="care-item">
+      <strong>나에게 맞는 시작 리듬</strong>
+      <p>한 번에 싹 다 바꾸기보다, 내일 아침 물 한 잔·잠드는 시간 30분 앞당기기처럼 부담 적은 한 가지부터 일주일만 먼저 체크해 보세요.</p>
+    </div>`;
+
+  $('resultWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+</body>
+</html>
