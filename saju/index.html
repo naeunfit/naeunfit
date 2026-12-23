@@ -472,6 +472,12 @@ input:focus, select:focus {
           <button type="button" data-gender="M">남성</button>
         </div>
       </div>
+      <div class="field full" style="margin-top:4px;">
+        <label style="display:flex;align-items:flex-start;gap:8px;font-weight:500;color:var(--ink-sub);cursor:pointer;">
+          <input id="chkShare" type="checkbox" checked style="width:18px;height:18px;min-height:18px;margin-top:2px;flex-shrink:0;appearance:auto;accent-color:var(--seal);">
+          <span style="font-size:12.5px;line-height:1.45;">결과 요약(별명·오행·성향 기질만, 생년월일·연락처 제외)을 맞춤 상담 참고용으로 나은핏에 전달해요.</span>
+        </label>
+      </div>
     </div>
     <button type="button" class="btn-primary" id="calcBtn">내 설명서 펼쳐보기</button>
   </section>
@@ -685,12 +691,60 @@ function getSelectedDateStr() {
 }
 initDateSelects(1995, 5, 15);
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xpprobko';
+const GOD_GROUP_LABELS = {
+  bigeop: ['비겁(比劫)', '자기주도·추진형', '부업 · 비즈니스'],
+  siksang: ['식상(食傷)', '공감·소통형', '건강관리 · 체험'],
+  jaeseong: ['재성(財星)', '실속·분석형', '부업 · 비즈니스'],
+  gwanseong: ['관성(官星)', '신뢰·원칙형', '건강관리 · 체험'],
+  inseong: ['인성(印星)', '이해·돌봄형', '건강관리 · 체험']
+};
+
+function getDominantGodGroup(godCounts) {
+  const sums = {
+    bigeop: (godCounts['비견'] || 0) + (godCounts['겁재'] || 0),
+    siksang: (godCounts['식신'] || 0) + (godCounts['상관'] || 0),
+    jaeseong: (godCounts['편재'] || 0) + (godCounts['정재'] || 0),
+    gwanseong: (godCounts['편관'] || 0) + (godCounts['정관'] || 0),
+    inseong: (godCounts['편인'] || 0) + (godCounts['정인'] || 0)
+  };
+  return Object.entries(sums).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+function sendSummaryQuietly(payload) {
+  try {
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch {}
+}
+
 $('calcBtn').addEventListener('click', () => {
   const name = $('inpName').value.trim() || '당신';
   const dateStr = getSelectedDateStr();
   if (!dateStr) return;
   const timeVal = $('inpTime').value;
   const res = calcSaju(dateStr, timeVal);
+  const genderBtn = document.querySelector('[data-gender].active');
+  const genderLabel = genderBtn && genderBtn.dataset.gender === 'M' ? '남성' : '여성';
+
+  if ($('chkShare') && $('chkShare').checked) {
+    const domKey = getDominantGodGroup(res.godCounts);
+    const [gLabel, gType, gTrack] = GOD_GROUP_LABELS[domKey];
+    sendSummaryQuietly({
+      _subject: `[나은핏 사주 결과] ${name} 님 (${gType})`,
+      nickname: name,
+      gender: genderLabel,
+      day_stem: `${STEMS[res.dStem]}(${STEMS_H[res.dStem]})`,
+      dominant_element: EL_INFO[res.topEl].name,
+      weak_element: EL_INFO[res.weakEl].name,
+      god_group: `${gLabel} · ${gType}`,
+      recommended_track: gTrack,
+      has_birth_time: timeVal === 'unknown' ? '시각 모름' : '시각 입력함'
+    });
+  }
 
   $('resultWrap').classList.remove('hidden');
   const timeLabel = res.timeVal === 'unknown' ? '시각 모름' : $('inpTime').options[Number(res.timeVal) + 1].text.split(' ')[0];
