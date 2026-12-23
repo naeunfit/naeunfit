@@ -475,7 +475,7 @@ input:focus, select:focus {
       <div class="field full" style="margin-top:4px;">
         <label style="display:flex;align-items:flex-start;gap:8px;font-weight:500;color:var(--ink-sub);cursor:pointer;">
           <input id="chkShare" type="checkbox" checked style="width:18px;height:18px;min-height:18px;margin-top:2px;flex-shrink:0;appearance:auto;accent-color:var(--seal);">
-          <span style="font-size:12.5px;line-height:1.45;">결과 요약(별명·오행·성향 기질만, 생년월일·연락처 제외)을 맞춤 상담 참고용으로 나은핏에 전달해요.</span>
+          <span style="font-size:12.5px;line-height:1.45;">결과 요약(별명·오행·성향·케어 포인트만, 생년월일·연락처 제외)을 맞춤 상담 참고용으로 나은핏에 전달해요.</span>
         </label>
       </div>
     </div>
@@ -692,13 +692,228 @@ function getSelectedDateStr() {
 initDateSelects(1995, 5, 15);
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xpprobko';
-const GOD_GROUP_LABELS = {
-  bigeop: ['비겁(比劫)', '자기주도·추진형', '부업 · 비즈니스'],
-  siksang: ['식상(食傷)', '공감·소통형', '건강관리 · 체험'],
-  jaeseong: ['재성(財星)', '실속·분석형', '부업 · 비즈니스'],
-  gwanseong: ['관성(官星)', '신뢰·원칙형', '건강관리 · 체험'],
-  inseong: ['인성(印星)', '이해·돌봄형', '건강관리 · 체험']
+const COACH_DB = {
+  0: {
+    open: '"{name}님 보니까 딱 시작하면 확 달리는 스타일이시네요! 근데 그만큼 방전도 한 번에 오지 않아요? 요즘 제일 피곤한 시간대가 언제예요?"',
+    diet: '작은 칭찬보다 "제대로 된 목표 1개"를 주면 잘 움직여요. 1~2주 단기 챌린지나 눈에 보이는 기록(체중·허리·아침 컨디션)이 잘 먹혀요.',
+    close: '리더십·자존심 존중이 핵심! "관리받으세요"보다 "직접 해보시고 납득되시면 주변에 나눠주셔도 돼요"처럼 주도권을 넘겨줘야 열려요.',
+    taboo: '무조건 시키는 대로 하라는 지시형, "남들도 다 이렇게 해요" 같은 뻔한 일반론.'
+  },
+  1: {
+    open: '"{name}님, 분위기랑 사람에 따라 컨디션 확 바뀌는 편 아니에요? 혼자 꾹 참고 다이어트하면 진짜 금방 지치실 것 같아요 ㅠㅠ"',
+    diet: '빡빡한 금지 리스트보다 "기분 좋게 대체할 간식·음료"와 따뜻한 응원 리듬이 최고예요. 단톡·같이 하는 분위기에서 유지율이 확 뛰어요.',
+    close: '부담 0% 진입이 답! 3일 체험이나 소규모 모임으로 먼저 편하게 스며들게 하고, 관계 신뢰가 쌓인 뒤 다음 단계를 열어 주세요.',
+    taboo: '"이거 안 드시면 효과 없어요" 같은 압박·공포 마케팅, 차갑고 사무적인 말투.'
+  },
+  2: {
+    open: '"{name}님 에너지 엄청 좋으신데, 밤에 생각이나 흥이 안 식어서 늦게 주무시는 편 아니에요? 저는 딱 그 포인트부터 보여요 ㅎㅎ"',
+    diet: '재미와 즉각적인 체감이 있어야 계속해요! 길고 지루한 설명 대신 "딱 3일만 아침 한 잔 바꿔서 오후 텐션 비교해 보기"가 찰떡이에요.',
+    close: '비전과 사람 만나는 즐거움(분위기·파티·커뮤니티)을 먼저 보여 주세요. 좋아하면 주변에 스스로 먼저 소개하는 최고의 확산형!',
+    taboo: '길고 복잡한 표·숫자 나열, 기죽이는 잔소리나 의심하는 듯한 태도.'
+  },
+  3: {
+    open: '"{name}님 겉으론 차분해 보이시는데, 속으로 신경 쓰는 게 진짜 많으시겠어요. 피로가 안쪽으로 쌓이는 타입이라 따뜻한 루틴이 딱 필요하실 듯!"',
+    diet: '조용하고 1:1 밀착 코칭을 좋아해요. 남들 앞에서 공개 비교하는 건 싫어하고, 나만 아는 세심한 피드백 한 줄에 깊이 신뢰해요.',
+    close: '진정성과 디테일로 설득하세요. 원재료·왜 이 조합인지 차분히 설명해 주면 "아, 이 코치는 진짜 알고 챙겨주네" 하고 오래 가요.',
+    taboo: '오버스러운 영업 텐션, 대충 뭉뚱그린 답변, 단톡방에서 공개 지적.'
+  },
+  4: {
+    open: '"{name}님 원래 잘 버티는 스타일이신데, 한 번 몸 무거워지면 움직이기 귀찮아지지 않아요? 크게 말고 딱 하나만 가볍게 바꿔봐도 확 달라요."',
+    diet: '급격한 단식이나 무리한 운동은 거부감 큼! 기존 식습관을 존중하면서 아침 한 끼·수분처럼 "쉬운데 묵직하게 쌓이는 루틴"을 주세요.',
+    close: '신뢰가 한 번 쌓이면 제일 안 흔들리는 충성 고객! 조급해하지 말고 2~3주 꾸준히 안부 챙겨 안정감부터 주세요.',
+    taboo: '"빨리 빼셔야죠", "지금 바꾸셔야 해요" 같은 조급한 재촉과 잦은 플랜 변경.'
+  },
+  5: {
+    open: '"{name}님 보니까 주변 사람 엄청 챙기시는 편이네요! 정작 본인 밥이랑 잠은 뒤로 밀리시죠? 이번엔 {name}님 먼저 챙기는 걸로 해봐요."',
+    diet: '생활 밀착·가성비·실용적인 구성을 아주 좋아해요. 장보기 리스트나 "냉장고에 있는 걸로 조합하기" 같은 현실 팁이 바로 저장돼요.',
+    close: '명분이 분명해야 움직여요. "내 컨디션 지키면서 집안·일도 더 편해지는 현실 비용"으로 설명하면 고개를 끄덕여요.',
+    taboo: '현실성 없는 고가 구성 강권, 감성만 앞세우고 근거 없는 추천.'
+  },
+  6: {
+    open: '"{name}님 돌려 말하는 거 싫어하시죠? 딱 결론부터 말씀드리면 지금 제일 먼저 잡아야 할 건 한 가지예요. 이 부분 궁금하시면 3줄로 정리해 드릴게요!"',
+    diet: '근거·수치·구조가 깔끔해야 실행해요. "단백질 몇 g, 물 몇 L, 체크 기간 며칠"처럼 군더더기 없는 규칙이 최고 효율을 내요.',
+    close: '가치와 조건을 정면으로 오픈하세요. 가격·기간·비추천 대상까지 투명하게 밝히면 오히려 신뢰가 폭발하고 결정도 빨라요.',
+    taboo: '빙빙 돌려 말하기, 흐지부지한 답변, 지키지도 못할 과장된 약속.'
+  },
+  7: {
+    open: '"{name}님 은근히 작은 불편함이나 성분표도 잘 보시는 편 아니에요? 저도 첨가물 엄청 예민해서, 아무거나 권하기 싫더라고요."',
+    diet: '맛·패키지·성분 깔끔함이 중요해요. "이런 성분은 뺐고, 깔끔한 맛으로 가볍게 시작해 볼 수 있어요"처럼 취향을 존중해 주세요.',
+    close: '완성도와 디테일(카드, 안내, 후기 일관성)이 설득 포인트! 억지 영업 없이 "직접 보고 고르세요" 태도가 가장 잘 먹혀요.',
+    taboo: '싼티 나는 과장 문구, "다 똑같아요", 무심하고 대충 보낸 안내.'
+  },
+  8: {
+    open: '"{name}님 머리 회전 엄청 빠르신데, 밤에 생각 안 멈춰서 늦게 자는 날 많으시죠? 붓기랑 피로가 거기서 확 올라오는 편이에요."',
+    diet: '자유도가 있어야 안 도망가요! 빡빡한 시간표 대신 "큰 원칙 2개(야식 간격·수분)"만 주고 스스로 응용하게 두면 오래 가요.',
+    close: '큰 그림·구조를 보여 주세요! 비즈니스나 수입 확장(HOM/머니맵) 이야기를 제일 빠르게 이해하고 호기심을 보이는 타입이에요.',
+    taboo: '시시콜콜한 체크·감시, 창의성을 막는 경직된 매뉴얼 강요.'
+  },
+  9: {
+    open: '"{name}님 눈치 빠르고 배려심 깊으셔서, 힘든 티 잘 안 내시죠? 혼자 조용히 삭이다가 컨디션 확 무너지기 쉬워요."',
+    diet: '몸을 따뜻하게 데우고 마음을 안심시켜 주는 접근이 최고예요. 따뜻한 허브티·부드러운 안부 톡으로 작게 시작해 보세요.',
+    close: '감정적 안전감이 먼저! 서두르지 않고 "언제든 편하게 물어보실 수 있어요"라고 곁에 있다는 걸 느끼게 해 주면 스스로 다가와요.',
+    taboo: '큰소리·강한 클로징, 상대 감정을 무시한 차가운 논리 밀어붙이기.'
+  }
 };
+
+const EL_CLOSING_ADD = {
+  wood:  '성장·도전 명분이 붙을 때 가장 빨라요.',
+  fire:  '재미·인정·함께하는 분위기가 붙을 때 움직여요.',
+  earth: '안정감·실생활 도움·검증된 꾸준함이 설득 포인트예요.',
+  metal: '명확한 기준·수치·정직한 비교표가 결정타예요.',
+  water: '자율성·큰 그림·여유 있는 흐름을 열어 주세요.'
+};
+
+const GOD_GROUPS = {
+  bigeop: {
+    label: '비겁(比劫)',
+    typeName: '자기주도·추진형',
+    desc: '내 기준과 자존심이 분명한 독립형이에요. 누가 억지로 끌고 가면 바로 방어하지만, 스스로 납득하고 선택하면 누구보다 폭발적으로 해내요.',
+    strength: '추진력 · 결단력 · 독립심 · 승부욕',
+    interest: '내페이스 유지 · 성취감 · 주도권 · 결과',
+    steps: [
+      '결정을 맡긴다는 신호를 먼저 준다',
+      '1~2주 단기 목표 1개만 깔끔하게 제안한다',
+      '진행 방식·선택지를 2가지로 열어 고르게 한다',
+      '작은 성과를 바로 인정해 주며 다음 단계를 연다'
+    ],
+    open2: '"{name}님은 누가 시켜서 하는 것보다 직접 보고 납득되는 게 맞으시죠? 선택지 2개만 딱 정리해 봤어요."',
+    avoid: [
+      '이래라저래라 지시하는 말투',
+      '다른 사람과 비교하며 자극하기',
+      '설명 없이 무조건 따라오라는 태도'
+    ],
+    recTrack: 'biz',
+    objection: '"괜찮아요, 편하신 타이밍에 직접 결정하시면 돼요. 궁금하실 때 비교표만 꺼내 보세요!"'
+  },
+  siksang: {
+    label: '식상(食傷)',
+    typeName: '공감·소통형',
+    desc: '재미와 분위기, 솔직한 체감을 중시하는 표현형이에요. 딱딱하고 무거운 설명보다 "맛·기분·일상 변화"가 먼저 와닿을 때 마음이 확 열려요.',
+    strength: '표현력 · 감각 · 친화력 · 확산력',
+    interest: '재미 · 맛과 기분 · 일상 변화 · 소통',
+    steps: [
+      '무거운 건강 얘기 대신 가벼운 일상 공감으로 시작한다',
+      '짧은 체험(3일)이나 시음으로 직접 느끼게 한다',
+      '좋았던 변화는 작은 것부터 같이 기뻐해 준다',
+      '자연스럽게 주변에 나누는 분위기로 연결한다'
+    ],
+    open2: '"{name}님, 빡빡하게 참는 건 진짜 재미없잖아요. 딱 3일만 가볍게 바꿔보고 컨디션 어떤지 비교해 볼래요?"',
+    avoid: [
+      '숫자·이론만 줄줄이 늘어놓기',
+      '지루하고 딱딱한 매뉴얼식 상담',
+      '먹고 싶은 걸 무조건 금지하기'
+    ],
+    recTrack: 'health',
+    objection: '"맞아요, 억지로 하면 오래 못 가요! 부담 없이 맛이나 기분 좋은 루틴 하나만 먼저 가볍게 해봐요."'
+  },
+  jaeseong: {
+    label: '재성(財星)',
+    typeName: '실속·분석형',
+    desc: '손익과 효과를 따져 움직이는 실속형이에요. "드는 만큼 가치가 있나"를 먼저 점검하고, 신뢰할 수 있는 숫자와 구체적인 사례가 있으면 결정이 빨라요. 맡은 일은 꼼꼼하게 관리하고 낭비를 싫어해요.',
+    strength: '분석력 · 현실감 · 실행력 · 관리 능력',
+    interest: '수익 · 가성비 · 로드맵 · 효율',
+    steps: [
+      '결론·가격·기간을 먼저 말한다',
+      '숫자로 비교해 비용 대비 효과를 보여준다',
+      '리스크·환불·조건을 투명하게 밝힌다',
+      '작은 체험으로 확인하게 하고 계산한 뒤 시작한다'
+    ],
+    open2: '"{name}님처럼 꼼꼼하신 분께는 조건을 투명하게 보여드리는 게 먼저라 생각해요. 직접 확인해 보세요."',
+    avoid: [
+      '과장과 감성적인 말만 강조하기',
+      '숨겨진 조건이나 애매한 가격',
+      '지나친 잔소리와 반복 설득'
+    ],
+    recTrack: 'biz',
+    objection: '"당연히 계산해 보셔야죠! 총 비용이랑 기간, 안 맞을 때 조건까지 투명하게 정리해 드릴게요."'
+  },
+  gwanseong: {
+    label: '관성(官星)',
+    typeName: '신뢰·원칙형',
+    desc: '약속과 질서, 책임감을 중요하게 여기는 원칙형이에요. 믿을 수 있는 시스템과 검증된 순서가 보이면 끝까지 성실하게 따라와요.',
+    strength: '성실함 · 책임감 · 꾸준함 · 신뢰도',
+    interest: '검증된 방법 · 일정 · 약속 · 안정감',
+    steps: [
+      '정돈된 일정과 단계별 순서를 먼저 안내한다',
+      '원료·기준·후기처럼 검증된 근거를 보여준다',
+      '서로 지킬 작은 약속 1~2개를 정한다',
+      '정해진 시간에 꾸준히 체크하며 신뢰를 쌓는다'
+    ],
+    open2: '"{name}님께는 두서없이 말하기보다, 단계별 순서랑 체크 포인트 딱 깔끔하게 정리해서 안내해 드릴게요."',
+    avoid: [
+      '약속 시간·말이 자주 바뀌는 모습',
+      '대충 얼버무리거나 근거 없는 추천',
+      '예의 없이 너무 가볍게 몰아붙이기'
+    ],
+    recTrack: 'health',
+    objection: '"신중하신 게 당연해요. 무리하게 시작하지 마시고, 검증된 진행 순서부터 천천히 살펴보셔도 돼요."'
+  },
+  inseong: {
+    label: '인성(印星)',
+    typeName: '이해·돌봄형',
+    desc: '충분히 이해하고 마음이 놓여야 움직이는 학습·공감형이에요. 서두르지 않고 이유와 맥락을 차분히 설명해 주면 깊이 믿고 오래 함께해요.',
+    strength: '이해력 · 공감력 · 인내심 · 사려 깊음',
+    interest: '원리와 이유 · 안심감 · 배움 · 회복',
+    steps: [
+      '먼저 요즘 컨디션과 고민을 충분히 들어준다',
+      '"왜 이런 변화가 생기는지" 이유를 쉽게 설명한다',
+      '부담 없는 자료나 짧은 이야기로 생각할 시간을 준다',
+      '편안한 안부로 관계가 익었을 때 자연스럽게 제안한다'
+    ],
+    open2: '"{name}님 요즘 신경 쓰실 게 많으시죠? 바로 결정하실 필요 없고, 왜 자꾸 피곤한지 이유만 가볍게 정리해 드릴게요."',
+    avoid: [
+      '오늘 안에 결정하라고 재촉하기',
+      '질문에 건성으로 짧게 끊어 답하기',
+      '감정과 피로를 무시한 밀어붙이기'
+    ],
+    recTrack: 'health',
+    objection: '"편하게 천천히 생각해 보세요! 궁금한 부분 생기면 언제든 편하게 물어보셔도 돼요."'
+  }
+};
+
+const DAY_POINT_SHORT = {
+  0: '큰 목표와 주도권을 줄 때 확 움직여요. 지치기 전에 쉬어가는 타이밍도 챙겨 주세요.',
+  1: '부드러운 공감과 편한 분위기가 먼저예요. 혼자 참게 두지 말고 같이 챙겨 주세요.',
+  2: '밝은 리액션과 즉각적인 체감이 핵심! 길어지면 지루해하니 짧고 경쾌하게 가요.',
+  3: '진심과 감성이 먼저 전해질 때 마음이 열려요. 재촉하지 말고 신뢰를 천천히 쌓아 주세요.',
+  4: '조급하게 흔들면 닫혀요. 기존 생활을 존중하며 묵직하게 쌓이는 루틴을 주세요.',
+  5: '현실적이고 알뜰한 명분이 답이에요. 본인 먼저 챙겨도 된다고 다정하게 짚어 주세요.',
+  6: '돌려 말하지 말고 결론부터 깔끔하게! 기준과 수치가 선명하면 바로 실행해요.',
+  7: '작은 디테일과 성분 깔끔함을 봐요. 억지 없이 담백하게 보여주는 게 최고예요.',
+  8: '자율성과 큰 그림이 중요해요. 빡빡하게 묶지 말고 큰 원칙 2개만 열어 두세요.',
+  9: '정서적 안전감이 1순위예요. 따뜻한 말 한마디와 여유 있는 페이스로 다가가요.'
+};
+
+const DAY_AVOID_LAST = {
+  0: '주도권을 빼앗고 지시형으로 밀어붙이면 마음이 닫혀요.',
+  1: '차갑고 사무적인 태도, 과한 공포 마케팅은 역효과예요.',
+  2: '기죽이는 잔소리나 너무 긴 이론 설명은 금방 식어요.',
+  3: '숫자와 실적만 밀어붙이면 마음의 문을 닫아요.',
+  4: '"빨리 바꾸셔야죠" 같은 조급한 재촉은 거부감이 커요.',
+  5: '현실감 없는 고가 구성을 강권하면 바로 거리 둬요.',
+  6: '흐지부지한 답변이나 지키기 힘든 과장은 신뢰를 깨요.',
+  7: '과장된 싼티 문구나 대충 보낸 안내는 바로 걸러내요.',
+  8: '시시콜콜한 체크와 경직된 매뉴얼은 도망가게 해요.',
+  9: '큰소리나 강한 클로징은 상처받고 닫혀 버려요.'
+};
+
+const COACH_REF_STEM = 1; // 을(乙 · 목) — 생년월일 미노출
+const COACH_REF_WEAK = 'water';
+
+function calcChemiForReport(customerRes) {
+  const cEl = Math.floor(COACH_REF_STEM / 2);
+  const uEl = Math.floor(customerRes.dStem / 2);
+  const diff = (uEl - cEl + 5) % 5;
+  const cStemName = `${STEMS[COACH_REF_STEM]}(${EL_INFO[EL_ORDER[cEl]].short})`;
+  const uStemName = `${STEMS[customerRes.dStem]}(${EL_INFO[EL_ORDER[uEl]].short})`;
+  const bonus = customerRes.topEl === COACH_REF_WEAK ? ' · 서로 빈 기운을 채워주는 짝!' : '';
+
+  if (diff === 0) return `[동지형 86%] ${cStemName} × ${uStemName}${bonus}\n서로 결이 비슷해서 금방 통해요! 더할 것: 구체적 체크 날짜 / 뺄 것: 느슨하게 두기`;
+  if (diff === 1) return `[응원 시너지 94%] ${cStemName} × ${uStemName}${bonus}\n코치 에너지가 쑥쑥 스며드는 조합! 더할 것: 작은 성공 즉시 박수 / 뺄 것: 혼자 다 챙겨 버리기`;
+  if (diff === 4) return `[편안한 짝꿍 92%] ${cStemName} × ${uStemName}${bonus}\n고객이 코치에게 좋은 에너지를 주는 오래 가는 조합! 더할 것: 고객 의견 묻기 / 뺄 것: 일방적 설명`;
+  if (diff === 2) return `[성장 챌린지 80%] ${cStemName} × ${uStemName}${bonus}\n리듬 잡아 주면 결과 폭발! 더할 것: 이번 주 1개만 속도 조절 / 뺄 것: 강한 지적`;
+  return `[신뢰 빌드업 78%] ${cStemName} × ${uStemName}${bonus}\n한번 납득하면 단단한 VIP! 더할 것: 근거·성분·가격표 선공개 / 뺄 것: 오버 텐션·조급한 클로징`;
+}
 
 function getDominantGodGroup(godCounts) {
   const sums = {
@@ -709,6 +924,53 @@ function getDominantGodGroup(godCounts) {
     inseong: (godCounts['편인'] || 0) + (godCounts['정인'] || 0)
   };
   return Object.entries(sums).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+function buildFullReportPayload(name, genderLabel, timeVal, res) {
+  const domKey = getDominantGodGroup(res.godCounts);
+  const g = GOD_GROUPS[domKey];
+  const c = COACH_DB[res.dStem];
+  const topElName = EL_INFO[res.topEl].name;
+  const weakElName = EL_INFO[res.weakEl].name;
+  const weakTag = res.elCounts[res.weakEl] === 0 ? '비어 있음(0개)' : `약함(${res.elCounts[res.weakEl]}개)`;
+
+  const pillarText = res.pillars.map(p => {
+    if (p.unknown) return `${p.pos} 모름`;
+    return `${p.pos} ${STEMS[p.stem]}${BRANCHES[p.branch]}(${STEMS_H[p.stem]}${BRANCHES_H[p.branch]}/${p.god})`;
+  }).join(' · ');
+
+  const elDist = EL_ORDER.map(el => {
+    const cnt = res.elCounts[el];
+    const pct = Math.round((cnt / res.totalChars) * 100);
+    return `${EL_INFO[el].short} ${cnt}(${pct}%)`;
+  }).join(' · ');
+
+  const godsDist = TEN_GODS.map(t => `${t} ${res.godCounts[t] || 0}`).join(' · ');
+
+  const stepsText = g.steps.map((s, i) => `${i + 1}. ${s}`).join('\n');
+  const open1 = c.open.replaceAll('{name}', name);
+  const open2 = g.open2.replaceAll('{name}', name);
+  const avoidText = [...g.avoid, DAY_AVOID_LAST[res.dStem]].map(a => `• ${a}`).join('\n');
+  const trackText = g.recTrack === 'biz'
+    ? '★ 부업 · 비즈니스 우선 추천 (보조: 건강관리 · 체험) — 수익 구조와 조건을 투명하게 안내'
+    : '★ 건강관리 · 체험 우선 추천 (보조: 부업 · 비즈니스) — 부담 적은 첫 체험으로 신뢰부터 연결';
+
+  return {
+    _subject: `[나은핏 사주 결과] ${name} 님 · ${g.label} ${g.typeName}`,
+    '1_기본정보': `${name} (${genderLabel} · ${timeVal === 'unknown' ? '시각 모름' : '시각 입력함'})`,
+    '2_사주원국_일간': `일간 ${STEMS[res.dStem]}(${STEMS_H[res.dStem]} · ${EL_INFO[STEMS_EL[res.dStem]].short}) | ${pillarText}`,
+    '3_오행분포': `${elDist}  →  최다: ${topElName} / 부족: ${weakElName} ${weakTag}`,
+    '4_십성분포': godsDist,
+    '5_핵심유형': `${g.label} · ${g.typeName}`,
+    '6_성향_요약': `${g.desc}\n• 강점: ${g.strength}\n• 관심사: ${g.interest}\n• 일간 포인트: ${DAY_POINT_SHORT[res.dStem]}`,
+    '7_추천_접근_순서': stepsText,
+    '8_대화_오프닝_멘트': `① ${open1}\n② ${open2}`,
+    '9_피해야_할_접근': avoidText,
+    '10_거절_망설임_대응': `${g.objection}\n• 클로징 팁: ${c.close} (${EL_CLOSING_ADD[res.topEl]})`,
+    '11_추천_연결_방향': trackText,
+    '12_코치_고객_케미': calcChemiForReport(res),
+    '13_식단_운동_포인트': `• 코칭 포인트: ${c.diet}\n• 강한 기운(${topElName}): ${EL_CARE[res.topEl].strong}\n• 부족 기운(${weakElName}): ${EL_CARE[res.weakEl].weak}`
+  };
 }
 
 function sendSummaryQuietly(payload) {
@@ -731,19 +993,7 @@ $('calcBtn').addEventListener('click', () => {
   const genderLabel = genderBtn && genderBtn.dataset.gender === 'M' ? '남성' : '여성';
 
   if ($('chkShare') && $('chkShare').checked) {
-    const domKey = getDominantGodGroup(res.godCounts);
-    const [gLabel, gType, gTrack] = GOD_GROUP_LABELS[domKey];
-    sendSummaryQuietly({
-      _subject: `[나은핏 사주 결과] ${name} 님 (${gType})`,
-      nickname: name,
-      gender: genderLabel,
-      day_stem: `${STEMS[res.dStem]}(${STEMS_H[res.dStem]})`,
-      dominant_element: EL_INFO[res.topEl].name,
-      weak_element: EL_INFO[res.weakEl].name,
-      god_group: `${gLabel} · ${gType}`,
-      recommended_track: gTrack,
-      has_birth_time: timeVal === 'unknown' ? '시각 모름' : '시각 입력함'
-    });
+    sendSummaryQuietly(buildFullReportPayload(name, genderLabel, timeVal, res));
   }
 
   $('resultWrap').classList.remove('hidden');
