@@ -414,31 +414,214 @@ input:focus, select:focus {
   margin-top: 18px;
 }
 
-/* 2026-12-27 확장: 음식·식습관·상세 건강관리 카드 */
-.food-sub { font-size: 11.5px; font-weight: 600; color: var(--ink-mute); margin-left: 4px; }
-.food-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.food-item { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
-.food-card.avoid .food-item { border-color: rgba(184, 66, 50, 0.35); }
-.food-item .fi-name { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
-.food-item .fi-why { font-size: 12.5px; color: var(--ink-sub); margin-top: 2px; line-height: 1.5; }
-.food-item .fi-how { font-size: 12.5px; color: var(--ink); margin-top: 4px; background: var(--surface-2); border-radius: 6px; padding: 4px 7px; display: block; line-height: 1.45; }
-.habit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-.habit-h { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-.habit-h.ok { color: var(--wood); }
-.habit-h.no { color: var(--seal); }
-.habit-list { margin: 0; padding-left: 15px; display: flex; flex-direction: column; gap: 4px; }
-.habit-list li { font-size: 12.5px; color: var(--ink-sub); line-height: 1.45; }
-.cd-row { display: grid; grid-template-columns: 104px 1fr; gap: 8px; padding: 7px 0; border-top: 1px dashed var(--line); }
-.cd-row:first-of-type { border-top: none; padding-top: 4px; }
-.cd-k { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
-.cd-v { font-size: 12.5px; color: var(--ink-sub); line-height: 1.6; min-width: 0; }
-.cd-v b { color: var(--ink); font-weight: 700; }
-.cd-caution { display: inline-block; margin-top: 3px; color: var(--seal); font-size: 12px; line-height: 1.5; }
-.cd-warn { color: var(--seal); }
-@media (max-width: 420px) {
+/* 2026-12-27 v2: 가독성 리디자인 — 케어 카드 · 아코디언 · 타임라인 · 배지 */
+.care-list { gap: 14px; }
+.care-list, .coach-sheet { word-break: keep-all; overflow-wrap: break-word; }
+
+/* 목차 칩 */
+.care-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.care-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-sub); font-size: 12.5px; font-weight: 700; text-decoration: none; line-height: 1.2; }
+.care-nav a:active { background: var(--surface-2); }
+
+/* 핵심 요약 카드 */
+.care-block { display: flex; flex-direction: column; gap: 10px; }
+.care-item { padding: 14px 13px; border-radius: 12px; }
+.care-item > strong, .care-item > .care-h { display: block; font-size: 15px; line-height: 1.45; margin-bottom: 6px; color: var(--ink); letter-spacing: -0.01em; }
+.care-item p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-sub); }
+.care-mission { background: rgba(226, 184, 107, 0.18); border-color: rgba(190, 140, 60, 0.55); }
+.care-mission > strong { color: var(--earth); }
+.care-mission p { color: var(--ink); font-weight: 700; }
+
+.tip-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.tip-row { display: grid; grid-template-columns: 76px 1fr; gap: 9px; align-items: start; padding: 8px 9px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); }
+.tip-tag { display: inline-block; font-size: 11.5px; font-weight: 800; line-height: 1.5; padding: 3px 4px; text-align: center; border-radius: 6px; white-space: nowrap; }
+.tip-tag.eat { background: var(--wood-bg); color: var(--wood); }
+.tip-tag.move { background: var(--water-bg); color: var(--water); }
+.tip-val { font-size: 13px; line-height: 1.6; color: var(--ink-sub); min-width: 0; }
+
+/* 세로 타임라인 (아침 / 점심 / 오후 / 저녁 / 취침 전) */
+.tl { display: flex; flex-direction: column; margin-top: 8px; }
+.tl-row { display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: start; padding: 7px 0; }
+.tl-row + .tl-row { border-top: 1px dashed var(--line); }
+.tl-badge { display: inline-flex; align-items: center; justify-content: center; min-height: 26px; padding: 2px 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 11.5px; font-weight: 800; color: var(--ink); white-space: nowrap; line-height: 1.2; }
+.tl-text { font-size: 13.5px; line-height: 1.6; color: var(--ink-sub); min-width: 0; }
+
+/* 섹션 구분 헤더 */
+.care-group { display: flex; flex-direction: column; gap: 10px; }
+.cg-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding-top: 14px; margin-top: 2px; border-top: 1.5px solid var(--line-strong); }
+.cg-title { font-family: "Hahmlet", serif; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.cg-sub { font-size: 12px; color: var(--ink-mute); font-weight: 600; line-height: 1.45; }
+
+/* 음식 그룹 아코디언 + 미니 카드 */
+.fg { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.fg-head { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px; min-height: 56px; }
+.fg-head::-webkit-details-marker { display: none; }
+.fg-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fg-title { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.fg-sub { font-size: 11.5px; font-weight: 600; color: var(--ink-mute); line-height: 1.4; }
+.fg-meta { font-size: 12px; color: var(--ink-sub); line-height: 1.45; }
+.fg-count { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.fg-chev { flex-shrink: 0; width: 18px; text-align: center; color: var(--ink-mute); font-size: 13px; transition: transform 0.2s ease; }
+.fg[open] .fg-chev { transform: rotate(180deg); }
+.fg[open] > .fg-head { border-bottom: 1px solid var(--line); }
+.fg-body { padding: 10px; }
+.food-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.food-item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 3px; }
+.food-item .fi-name { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+.food-item .fi-why { font-size: 13px; color: var(--ink-sub); line-height: 1.6; }
+.food-item .fi-how { display: flex; align-items: flex-start; gap: 6px; margin-top: 5px; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); font-size: 13px; color: var(--ink); line-height: 1.55; }
+.how-tag { flex-shrink: 0; display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 800; line-height: 1.6; background: var(--wood-bg); color: var(--wood); white-space: nowrap; }
+.fg.avoid .how-tag { background: var(--seal-soft); color: var(--seal); }
+.fg.avoid .food-item { border-color: rgba(184, 66, 50, 0.3); }
+.how-txt { min-width: 0; }
+
+/* 식습관 체크리스트 */
+.habit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 8px; }
+.habit-col { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-width: 0; }
+.habit-h { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; line-height: 1.5; }
+.habit-h.ok { color: var(--wood); background: var(--wood-bg); }
+.habit-h.no { color: var(--seal); background: var(--seal-soft); }
+.habit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.habit-list li { position: relative; padding-left: 17px; font-size: 13px; color: var(--ink-sub); line-height: 1.55; }
+.habit-list li::before { position: absolute; left: 0; top: 0; font-weight: 800; font-size: 12px; line-height: 1.75; }
+.habit-list.ok li::before { content: "✓"; color: var(--wood); }
+.habit-list.no li::before { content: "✕"; color: var(--seal); }
+
+/* 상세 건강관리: 주제별 아코디언 */
+.care-detail { display: flex; flex-direction: column; gap: 8px; }
+.cd-block-h { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.45; padding: 2px 2px 0; }
+.cd-topic { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cd-head { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px; min-height: 54px; }
+.cd-head::-webkit-details-marker { display: none; }
+.cd-ico { flex-shrink: 0; width: 24px; text-align: center; font-size: 17px; }
+.cd-tt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cd-tt b { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.cd-tt em { font-style: normal; font-size: 12px; color: var(--ink-mute); line-height: 1.45; font-weight: 600; }
+.cd-chev { flex-shrink: 0; width: 18px; text-align: center; color: var(--ink-mute); font-size: 13px; transition: transform 0.2s ease; }
+.cd-topic[open] .cd-chev { transform: rotate(180deg); }
+.cd-topic[open] > .cd-head { border-bottom: 1px solid var(--line); }
+.cd-body { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+.cd-lead { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.6; }
+.cd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.cd-list li { position: relative; padding-left: 15px; font-size: 13px; color: var(--ink-sub); line-height: 1.6; }
+.cd-list li::before { content: "·"; position: absolute; left: 4px; top: 0; font-weight: 800; color: var(--ink-mute); }
+.cd-list.rec li::before { content: "✓"; color: var(--wood); font-size: 11px; line-height: 1.9; }
+.cd-list.avoid li::before { content: "✕"; color: var(--seal); font-size: 11px; line-height: 1.9; }
+.cd-sub { font-size: 11.5px; font-weight: 800; color: var(--ink-mute); letter-spacing: 0.01em; margin-bottom: -4px; }
+.cd-sub.rec { color: var(--wood); }
+.cd-sub.avoid { color: var(--seal); }
+.cd-note { font-size: 13px; color: var(--ink-sub); line-height: 1.6; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
+.cd-note b { color: var(--ink); }
+.cd-caution { display: flex; gap: 6px; font-size: 12.5px; color: var(--seal); line-height: 1.55; }
+.cd-warnline { font-size: 13px; color: var(--seal); line-height: 1.6; font-weight: 600; }
+.care-foot { margin: 6px 0 0; font-size: 12px; color: var(--ink-mute); line-height: 1.6; }
+
+/* 코치 전용: 빠른 이동 pill · 아코디언 · 배지 */
+.cp-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+.cp-pill { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--coach-line); background: var(--coach-surface); color: var(--coach-ink); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; line-height: 1.2; }
+.cp-pill:active { background: var(--coach-bg); border-color: var(--coach-accent); }
+
+.cp-acc { background: var(--coach-surface); border: 1px solid var(--coach-line); border-radius: 14px; margin-top: 12px; overflow: hidden; }
+.cp-acc-head { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 14px 13px; min-height: 58px; }
+.cp-acc-head::-webkit-details-marker { display: none; }
+.cp-acc-ico { flex-shrink: 0; font-size: 20px; line-height: 1; }
+.cp-acc-tt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cp-acc-title { font-family: "Hahmlet", serif; font-size: 16px; font-weight: 700; color: var(--coach-accent); line-height: 1.35; }
+.cp-acc-sub { font-size: 11.5px; color: var(--coach-sub); line-height: 1.45; }
+.cp-acc-chev { flex-shrink: 0; width: 18px; text-align: center; color: var(--coach-sub); font-size: 13px; transition: transform 0.2s ease; }
+.cp-acc[open] > .cp-acc-head { border-bottom: 1px solid var(--coach-line); }
+.cp-acc[open] > .cp-acc-head .cp-acc-chev { transform: rotate(180deg); }
+.cp-acc-body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.cp-acc-body-wrap { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.cp-acc-body.flat { padding: 0; }
+
+.cp-label { display: block; font-size: 12.5px; font-weight: 800; color: var(--coach-accent); line-height: 1.45; margin-top: 2px; }
+.cp-label.rec { color: #93D6A4; }
+.cp-label.avoid { color: #F0998B; }
+.cp-box { background: var(--coach-bg); border: 1px solid var(--coach-line); border-radius: 11px; padding: 11px 12px; }
+.cp-box .coach-text { font-size: 14px; line-height: 1.65; }
+.cp-qlist, .cp-pairs, .cp-habitlist, .cp-versus, .cp-foodlist { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cp-q, .cp-habit, .cp-verdict { display: flex; align-items: flex-start; gap: 9px; background: var(--coach-bg); border: 1px solid var(--coach-line); border-radius: 11px; padding: 10px 11px; }
+.cp-badge { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; padding: 2px 7px; border-radius: 7px; font-size: 11.5px; font-weight: 800; line-height: 1.55; white-space: nowrap; }
+.cp-badge.q { background: var(--coach-accent); color: #1B212D; }
+.cp-badge.cust { background: rgba(150, 176, 214, 0.22); color: #B9CDEB; }
+.cp-badge.coach { background: rgba(226, 184, 107, 0.22); color: var(--coach-accent); }
+.cp-badge.rec { background: rgba(126, 196, 148, 0.2); color: #93D6A4; }
+.cp-badge.avoid { background: rgba(240, 130, 112, 0.2); color: #F0998B; }
+.cp-badge.safe { background: rgba(240, 130, 112, 0.24); color: #FFB3A5; }
+.cp-qtext, .cp-t { font-size: 14px; line-height: 1.6; color: var(--coach-ink); min-width: 0; }
+.cp-pair { background: var(--coach-bg); border: 1px solid var(--coach-line); border-radius: 11px; padding: 10px 11px; display: flex; flex-direction: column; gap: 8px; }
+.cp-line { display: flex; align-items: flex-start; gap: 8px; }
+.cp-line + .cp-line { border-top: 1px dashed var(--coach-line); padding-top: 8px; }
+.cp-line.reply .cp-t { font-weight: 600; }
+.cp-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(126, 196, 148, 0.22); color: #93D6A4; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.cp-verdict.rec { border-color: rgba(126, 196, 148, 0.45); }
+.cp-verdict.avoid { border-color: rgba(240, 130, 112, 0.45); }
+.cp-script { background: var(--coach-bg); border: 1px solid var(--coach-line); border-radius: 11px; padding: 12px 13px; font-size: 14.5px; line-height: 1.7; color: var(--coach-ink); }
+.cp-qm { color: var(--coach-accent); font-size: 18px; line-height: 1; margin-right: 3px; }
+.cp-warn { border-color: rgba(240, 130, 112, 0.5); background: rgba(217, 101, 82, 0.12); }
+.cp-warn .cp-label { color: #F5A99C; }
+.cp-safeline { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; }
+.cp-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.cp-actions .copy-btn { min-height: 40px; padding: 0 12px; font-size: 12.5px; border-radius: 9px; }
+
+/* 코치 음식·건강관리 가이드 */
+.cp-subacc { background: var(--coach-bg); border: 1px solid var(--coach-line); border-radius: 12px; overflow: hidden; }
+.cp-subhead { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 11px 12px; min-height: 50px; }
+.cp-subhead::-webkit-details-marker { display: none; }
+.cp-subtitle { flex: 1; min-width: 0; font-size: 14px; font-weight: 800; color: var(--coach-ink); line-height: 1.4; }
+.cp-subcount { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--coach-sub); white-space: nowrap; }
+.cp-subacc[open] > .cp-subhead { border-bottom: 1px solid var(--coach-line); }
+.cp-subacc[open] > .cp-subhead .cp-acc-chev { transform: rotate(180deg); }
+.cp-subbody { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 9px; }
+.cp-note { font-size: 12.5px; line-height: 1.6; color: var(--coach-sub); background: var(--coach-surface); border: 1px solid var(--coach-line); border-radius: 9px; padding: 8px 10px; }
+.cp-foodlist { gap: 7px; }
+.cp-food { background: var(--coach-surface); border: 1px solid var(--coach-line); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 2px; }
+.cp-foodlist.avoid .cp-food { border-color: rgba(240, 130, 112, 0.35); }
+.cp-fn { font-size: 14px; font-weight: 800; color: var(--coach-ink); line-height: 1.45; }
+.cp-fw { font-size: 12.5px; color: var(--coach-sub); line-height: 1.55; }
+.cp-fh { display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; font-size: 12.5px; color: var(--coach-ink); line-height: 1.55; }
+.cp-ftag { flex-shrink: 0; display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 800; line-height: 1.6; background: rgba(126, 196, 148, 0.2); color: #93D6A4; white-space: nowrap; }
+.cp-ftag.alt { background: rgba(240, 130, 112, 0.2); color: #F0998B; }
+.cp-habrow { display: flex; align-items: flex-start; gap: 8px; }
+.cp-habrow .cp-t { font-size: 13px; line-height: 1.6; color: var(--coach-sub); }
+.cp-topic { background: var(--coach-surface); border: 1px solid var(--coach-line); border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 6px; }
+.cp-topic-h { font-size: 13.5px; font-weight: 800; color: var(--coach-ink); line-height: 1.4; }
+.cp-kv { display: grid; grid-template-columns: 62px 1fr; gap: 8px; align-items: start; }
+.cp-k { font-size: 11.5px; font-weight: 800; color: var(--coach-sub); line-height: 1.75; }
+.cp-k.warn, .cp-v.warn { color: #F0998B; }
+.cp-k.rec { color: #93D6A4; }
+.cp-k.avoid { color: #F0998B; }
+.cp-v { font-size: 13px; line-height: 1.6; color: var(--coach-ink); min-width: 0; }
+.cp-ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.cp-ul li { position: relative; padding-left: 13px; font-size: 13px; line-height: 1.6; color: var(--coach-ink); }
+.cp-ul li::before { content: "·"; position: absolute; left: 2px; font-weight: 800; color: var(--coach-sub); }
+.cp-ul.rec li::before { content: "✓"; color: #93D6A4; font-size: 11px; }
+.cp-ul.avoid li::before { content: "✕"; color: #F0998B; font-size: 11px; }
+.cp-tl { display: flex; flex-direction: column; }
+.cp-tlrow { display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: start; padding: 6px 0; }
+.cp-tlrow + .cp-tlrow { border-top: 1px dashed var(--coach-line); }
+.cp-tlb { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; padding: 1px 5px; border-radius: 999px; background: var(--coach-bg); border: 1px solid var(--coach-line); color: var(--coach-accent); font-size: 11px; font-weight: 800; white-space: nowrap; line-height: 1.2; }
+.cp-tlrow .cp-t { font-size: 13px; line-height: 1.55; color: var(--coach-ink); }
+
+/* 자동 수집 리포트: 확장 항목 접기 */
+.sync-acc { padding: 0; overflow: hidden; }
+.sync-acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 12px; min-height: 46px; }
+.sync-acc > summary::-webkit-details-marker { display: none; }
+.sync-acc > summary .sync-row-k { margin: 0; }
+.sync-acc > summary .sync-chev { color: var(--coach-sub); font-size: 12px; transition: transform 0.2s ease; }
+.sync-acc[open] > summary { border-bottom: 1px solid var(--coach-line); }
+.sync-acc[open] > summary .sync-chev { transform: rotate(180deg); }
+.sync-acc > .sync-row-v { padding: 10px 12px 12px; }
+
+@media (max-width: 460px) {
   .habit-grid { grid-template-columns: 1fr; }
-  .cd-row { grid-template-columns: 1fr; gap: 2px; }
+  .tip-row { grid-template-columns: 70px 1fr; gap: 8px; }
+  .cp-kv { grid-template-columns: 54px 1fr; gap: 7px; }
+  .tl-row { grid-template-columns: 56px 1fr; gap: 8px; }
+  .cp-tlrow { grid-template-columns: 52px 1fr; }
 }
+
 
 .hidden { display: none !important; }
 @media (max-width: 420px) {
@@ -1413,53 +1596,140 @@ water: {
 }
 };
 
-// ─── 2026-12-27 확장: 음식 · 식습관 · 상세 건강관리 렌더러 (고객/코치 공용) ───
+// ─── 2026-12-27 v2: 가독성 리디자인 — 음식 · 식습관 · 상세 건강관리 렌더러 (고객/코치 공용) ───
 function escT(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
 function repName(s, nm) { return String(s == null ? '' : s).replaceAll('{name}', nm); }
 
-function renderFoodCard(title, sub, items, kind) {
-  if (!items || !items.length) return '';
-  return `<div class="care-item food-card ${kind}">
-    <strong>${title}${sub ? ` <span class="food-sub">${sub}</span>` : ''}</strong>
-    <ul class="food-list">
-      ${items.map(it => `<li class="food-item">
-        <div class="fi-name">${escT(it.n)}</div>
-        <div class="fi-why">${escT(it.why)}</div>
-        <div class="fi-how">${kind === 'avoid' ? '↪ 대체: ' : '🍴 활용: '}${escT(kind === 'avoid' ? it.swap : it.how)}</div>
-      </li>`).join('')}
-    </ul>
-  </div>`;
+/* 고객용 케어 포인트 전체: 목차 칩 → 핵심 카드 4개 → 음식 → 식습관 → 상세 건강관리 */
+function renderCareList(res) {
+  const sc = EL_CARE[res.topEl];
+  const wc = EL_CARE[res.weakEl];
+  const isZeroWeak = res.elCounts[res.weakEl] === 0;
+  const weakShort = EL_INFO[res.weakEl].short;
+  return `
+    <nav class="care-nav" aria-label="이 설명서 목차">
+      <a class="care-jump" href="#care-now">핵심 요약</a>
+      <a class="care-jump" href="#care-food">🍽 음식 가이드</a>
+      <a class="care-jump" href="#care-habit">🔁 식습관</a>
+      <a class="care-jump" href="#care-detail">💧 상세 건강관리</a>
+    </nav>
+    <div class="care-block" id="care-now">
+      <div class="care-item care-core">
+        <strong class="care-h">${escT(sc.strongTitle)}</strong>
+        <p>${escT(sc.strong)}</p>
+        <div class="tip-rows">
+          <div class="tip-row"><span class="tip-tag eat">식단·수분</span><span class="tip-val">${escT(sc.strongFood)}</span></div>
+          <div class="tip-row"><span class="tip-tag move">움직임</span><span class="tip-val">${escT(sc.strongMove)}</span></div>
+        </div>
+      </div>
+      <div class="care-item care-core">
+        <strong class="care-h">${escT(wc.weakTitle)}${isZeroWeak ? ' (비어 있는 기운)' : ''}</strong>
+        <p>${escT(wc.weak)}</p>
+        <div class="tip-rows">
+          <div class="tip-row"><span class="tip-tag eat">채울 음식</span><span class="tip-val">${escT(wc.weakFood)}</span></div>
+          <div class="tip-row"><span class="tip-tag move">추천 루틴</span><span class="tip-val">${escT(wc.weakMove)}</span></div>
+        </div>
+      </div>
+      <div class="care-item">
+        <strong class="care-h">하루 에너지 리듬 (${escT(weakShort)} 보완 기준)</strong>
+        <div class="tl">
+          <div class="tl-row"><span class="tl-badge">아침</span><span class="tl-text">${escT(wc.rhythm.am)}</span></div>
+          <div class="tl-row"><span class="tl-badge">오후</span><span class="tl-text">${escT(wc.rhythm.pm)}</span></div>
+          <div class="tl-row"><span class="tl-badge">저녁</span><span class="tl-text">${escT(wc.rhythm.ev)}</span></div>
+        </div>
+      </div>
+      <div class="care-item care-mission">
+        <strong class="care-h">오늘부터 가볍게 해볼 1가지</strong>
+        <p>${escT(wc.mission)}</p>
+      </div>
+    </div>
+    ${renderCareExt(res.topEl, res.weakEl)}
+    <p class="care-foot">이 리포트는 사주를 바탕으로 한 자기 이해와 생활 관리 참고용이에요. 몸에 이상이 있으면 꼭 의료진과 상담하세요. 신장 질환·알레르기·특이체질이거나 임신·수유 중, 약을 복용 중이면 식품·차 조절 전에 의사·약사와 상담하세요.</p>`;
 }
 
+/* 음식 그룹: 접기/펼치기 헤더(한 줄 미리보기 + 개수) + 항목별 미니 카드 */
+function renderFoodGroup(title, sub, items, kind, openDefault) {
+  if (!items || !items.length) return '';
+  const previewNames = items.slice(0, 3).map(it => it.n).join(', ');
+  const preview = items.length > 3 ? `${previewNames} 외 ${items.length - 3}가지` : previewNames;
+  const howLabel = kind === 'avoid' ? '↪ 대체' : '🍴 활용';
+  return `<details class="fg ${kind}"${openDefault ? ' open' : ''}>
+    <summary class="fg-head">
+      <span class="fg-tx">
+        <span class="fg-title">${escT(title)}</span>
+        <span class="fg-sub">${escT(sub)}</span>
+        <span class="fg-meta">${escT(preview)}</span>
+      </span>
+      <span class="fg-count">${items.length}가지</span>
+      <span class="fg-chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="fg-body">
+      <ul class="food-list">
+        ${items.map(it => `<li class="food-item">
+          <div class="fi-name">${escT(it.n)}</div>
+          <div class="fi-why">${escT(it.why)}</div>
+          <div class="fi-how"><span class="how-tag">${howLabel}</span><span class="how-txt">${escT(kind === 'avoid' ? it.swap : it.how)}</span></div>
+        </li>`).join('')}
+      </ul>
+    </div>
+  </details>`;
+}
+
+/* 식습관: 이렇게(✓) vs 이건 줄이기(✕) 두 칸 체크리스트 */
 function renderHabitCard(title, h) {
   if (!h) return '';
-  return `<div class="care-item">
-    <strong>${title}</strong>
+  return `<div class="care-item habit-card">
+    <strong class="care-h">${escT(title)}</strong>
     <div class="habit-grid">
-      <div>
+      <div class="habit-col ok">
         <div class="habit-h ok">✓ 이렇게</div>
-        <ul class="habit-list">${h.do.map(x => `<li>${escT(x)}</li>`).join('')}</ul>
+        <ul class="habit-list ok">${h.do.map(x => `<li>${escT(x)}</li>`).join('')}</ul>
       </div>
-      <div>
+      <div class="habit-col no">
         <div class="habit-h no">✕ 이건 줄이기</div>
-        <ul class="habit-list">${h.dont.map(x => `<li>${escT(x)}</li>`).join('')}</ul>
+        <ul class="habit-list no">${h.dont.map(x => `<li>${escT(x)}</li>`).join('')}</ul>
       </div>
     </div>
   </div>`;
 }
 
+/* 상세 건강관리: 주제별 아코디언(수분·차 / 수면·회복 / 스트레스 / 운동 / 하루 루틴) */
 function renderCareDetail(title, c) {
   if (!c) return '';
   const tl = [['아침', c.timeline.am], ['점심', c.timeline.lunch], ['오후', c.timeline.pm], ['저녁', c.timeline.ev], ['취침 전', c.timeline.bed]];
-  return `<div class="care-item">
-    <strong>${title}</strong>
-    <div class="cd-row"><span class="cd-k">💧 수분·차</span><div class="cd-v"><b>${escT(c.water.daily)}</b><br>${c.water.timing.map(t => '· ' + escT(t)).join('<br>')}<br>🍵 추천 차: ${escT(c.water.tea)}<br><span class="cd-caution">⚠ ${escT(c.water.caution)}</span></div></div>
-    <div class="cd-row"><span class="cd-k">😴 수면·회복</span><div class="cd-v"><span class="cd-warn">주의 패턴: ${escT(c.sleep.warn)}</span><br>${c.sleep.tips.map(t => '· ' + escT(t)).join('<br>')}</div></div>
-    <div class="cd-row"><span class="cd-k">🧠 스트레스</span><div class="cd-v"><b>몸이 보내는 신호</b>: ${c.stress.signs.map(s => escT(s)).join(' / ')}<br><b>3분 리셋</b>: ${escT(c.stress.reset)}</div></div>
-    <div class="cd-row"><span class="cd-k">🏃 운동</span><div class="cd-v"><b>추천</b>: ${c.exercise.rec.map(s => escT(s)).join(' / ')}<br><b>주의</b>: ${c.exercise.avoid.map(s => escT(s)).join(' / ')}</div></div>
-    <div class="cd-row"><span class="cd-k">🕐 하루 루틴</span><div class="cd-v">${tl.map(p => `<b>${p[0]}</b> ${escT(p[1])}`).join('<br>')}</div></div>
+  const lis = arr => arr.map(x => `<li>${escT(x)}</li>`).join('');
+  const topic = (open, ico, name, gist, body) => `<details class="cd-topic"${open ? ' open' : ''}>
+      <summary class="cd-head">
+        <span class="cd-ico" aria-hidden="true">${ico}</span>
+        <span class="cd-tt"><b>${name}</b><em>${escT(gist)}</em></span>
+        <span class="cd-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="cd-body">${body}</div>
+    </details>`;
+  return `<div class="care-detail">
+    <div class="cd-block-h">${escT(title)}</div>
+    ${topic(true, '💧', '수분·차', c.water.daily, `
+      <div class="cd-lead">${escT(c.water.daily)}</div>
+      <ul class="cd-list">${lis(c.water.timing)}</ul>
+      <div class="cd-note"><b>🍵 추천 차</b> ${escT(c.water.tea)}</div>
+      <div class="cd-caution"><span aria-hidden="true">⚠</span><span>${escT(c.water.caution)}</span></div>`)}
+    ${topic(false, '😴', '수면·회복', `취침 루틴 팁 ${c.sleep.tips.length}가지`, `
+      <div class="cd-warnline">주의 패턴: ${escT(c.sleep.warn)}</div>
+      <ul class="cd-list">${lis(c.sleep.tips)}</ul>`)}
+    ${topic(false, '🧠', '스트레스', `신호 ${c.stress.signs.length}가지 · 3분 리셋`, `
+      <div class="cd-sub">몸이 보내는 신호</div>
+      <ul class="cd-list">${lis(c.stress.signs)}</ul>
+      <div class="cd-sub">3분 리셋</div>
+      <div class="cd-note">${escT(c.stress.reset)}</div>`)}
+    ${topic(false, '🏃', '운동', `추천 ${c.exercise.rec.length} · 주의 ${c.exercise.avoid.length}`, `
+      <div class="cd-sub rec">✓ 추천 운동</div>
+      <ul class="cd-list rec">${lis(c.exercise.rec)}</ul>
+      <div class="cd-sub avoid">✕ 주의 운동</div>
+      <ul class="cd-list avoid">${lis(c.exercise.avoid)}</ul>`)}
+    ${topic(true, '🕐', '하루 루틴', '아침 → 점심 → 오후 → 저녁 → 취침 전', `
+      <div class="tl">${tl.map(p => `<div class="tl-row"><span class="tl-badge">${p[0]}</span><span class="tl-text">${escT(p[1])}</span></div>`).join('')}</div>`)}
   </div>`;
 }
 
@@ -1467,19 +1737,27 @@ function renderCareExt(topEl, weakEl) {
   if (typeof SAJU_CARE_EXT === 'undefined' || !SAJU_CARE_EXT[topEl] || !SAJU_CARE_EXT[weakEl]) return '';
   const s = SAJU_CARE_EXT[topEl].strong, w = SAJU_CARE_EXT[weakEl].weak;
   const tn = EL_INFO[topEl].name, wn = EL_INFO[weakEl].name;
-  return [
-    renderFoodCard(`🍚 잘 맞는 음식 — ${tn} 많은 편`, '부담을 덜어 주는 쪽', s.foods, 'good'),
-    renderFoodCard(`🥗 채워 주는 음식 — ${wn} 부족 보완`, '빈 기운을 채우는 쪽', w.foods, 'good'),
-    renderFoodCard(`⛔ 줄이면 좋은 음식 — ${tn} 많은 편`, '부담 이유 + 현실 대체안', s.avoid, 'avoid'),
-    renderFoodCard(`⛔ 조심할 음식 — ${wn} 부족한 편`, '부담 이유 + 현실 대체안', w.avoid, 'avoid'),
-    renderHabitCard(`🔁 식습관 패턴 — ${tn} 많은 편`, s.habits),
-    renderHabitCard(`🔁 식습관 패턴 — ${wn} 부족 보완`, w.habits),
-    renderCareDetail(`💧 상세 건강관리 — ${tn} 많은 편`, s.care),
-    renderCareDetail(`💧 상세 건강관리 — ${wn} 부족 보완`, w.care)
-  ].join('');
+  return `
+  <section class="care-group" id="care-food">
+    <div class="cg-head"><div class="cg-title">🍽 음식 가이드</div><div class="cg-sub">잘 맞는 음식 · 줄이면 좋은 음식과 대체안</div></div>
+    ${renderFoodGroup(`🍚 잘 맞는 음식 — ${tn} 많은 편`, '부담을 덜어 주는 쪽', s.foods, 'good', true)}
+    ${renderFoodGroup(`🥗 채워 주는 음식 — ${wn} 부족 보완`, '빈 기운을 채우는 쪽', w.foods, 'good', true)}
+    ${renderFoodGroup(`⛔ 줄이면 좋은 음식 — ${tn} 많은 편`, '부담 이유 + 현실 대체안', s.avoid, 'avoid', false)}
+    ${renderFoodGroup(`⛔ 조심할 음식 — ${wn} 부족한 편`, '부담 이유 + 현실 대체안', w.avoid, 'avoid', false)}
+  </section>
+  <section class="care-group" id="care-habit">
+    <div class="cg-head"><div class="cg-title">🔁 식습관 패턴</div><div class="cg-sub">짧게 체크하는 이렇게 vs 이건 줄이기</div></div>
+    ${renderHabitCard(`🔁 식습관 패턴 — ${tn} 많은 편`, s.habits)}
+    ${renderHabitCard(`🔁 식습관 패턴 — ${wn} 부족 보완`, w.habits)}
+  </section>
+  <section class="care-group" id="care-detail">
+    <div class="cg-head"><div class="cg-title">💧 상세 건강관리</div><div class="cg-sub">수분·차 · 수면·회복 · 스트레스 · 운동 · 하루 루틴</div></div>
+    ${renderCareDetail(`💧 상세 건강관리 — ${tn} 많은 편`, s.care)}
+    ${renderCareDetail(`💧 상세 건강관리 — ${wn} 부족 보완`, w.care)}
+  </section>`;
 }
 
-// 코치용 텍스트 빌더 (표시 + 복사 공용)
+// 코치용 텍스트 빌더 (복사 + 자동수집 리포트 공용)
 function buildFoodGuideText(topEl, weakEl) {
   if (!SAJU_CARE_EXT[topEl] || !SAJU_CARE_EXT[weakEl]) return '';
   const s = SAJU_CARE_EXT[topEl].strong, w = SAJU_CARE_EXT[weakEl].weak;
@@ -1519,6 +1797,22 @@ function buildCareGuideText(topEl, weakEl) {
   return block(`${EL_INFO[topEl].name} 많은 편`, SAJU_CARE_EXT[topEl].strong.care)
     + '\n\n' + block(`${EL_INFO[weakEl].name} 부족한 편`, SAJU_CARE_EXT[weakEl].weak.care);
 }
+
+/* 목차 칩 탭 → 해당 섹션으로 부드럽게 이동 */
+(function bindCareJump() {
+  if (typeof document === 'undefined' || !document.addEventListener) return;
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== document && !(el.classList && el.classList.contains && el.classList.contains('care-jump'))) el = el.parentNode;
+    if (!el || !el.classList || !el.classList.contains || !el.classList.contains('care-jump')) return;
+    var href = el.getAttribute ? (el.getAttribute('href') || '') : '';
+    if (href.charAt(0) !== '#') return;
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;
+    if (e.preventDefault) e.preventDefault();
+    if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
 
 const $ = id => document.getElementById(id);
 
@@ -1951,27 +2245,7 @@ $('calcBtn').addEventListener('click', () => {
   const sc = EL_CARE[res.topEl];
   const wc = EL_CARE[res.weakEl];
   const isZeroWeak = res.elCounts[res.weakEl] === 0;
-  $('careList').innerHTML = `
-    <div class="care-item">
-      <strong>${sc.strongTitle}</strong>
-      <p>${sc.strong}</p>
-      <p style="margin-top:8px;font-size:13.5px;color:#4B3E2E;">• <b>식단·수분</b>: ${sc.strongFood}<br>• <b>움직임</b>: ${sc.strongMove}</p>
-    </div>
-    <div class="care-item">
-      <strong>${wc.weakTitle}${isZeroWeak ? ' (비어 있는 기운)' : ''}</strong>
-      <p>${wc.weak}</p>
-      <p style="margin-top:8px;font-size:13.5px;color:#4B3E2E;">• <b>채울 음식</b>: ${wc.weakFood}<br>• <b>추천 루틴</b>: ${wc.weakMove}</p>
-    </div>
-    <div class="care-item">
-      <strong>하루 에너지 리듬 (${EL_INFO[res.weakEl].short} 보완 기준)</strong>
-      <p style="font-size:13.5px;line-height:1.65;">• <b>아침</b>: ${wc.rhythm.am}<br>• <b>오후</b>: ${wc.rhythm.pm}<br>• <b>저녁</b>: ${wc.rhythm.ev}</p>
-    </div>
-    <div class="care-item" style="background:#FFF8EE;border-color:#E5C99A;">
-      <strong style="color:#9A6700;">오늘부터 가볍게 해볼 1가지</strong>
-      <p style="color:#5C4018;">${wc.mission}</p>
-    </div>
-    ${renderCareExt(res.topEl, res.weakEl)}
-    <p style="margin:6px 0 0;font-size:12px;color:#8A7E70;line-height:1.5;">이 리포트는 사주를 바탕으로 한 자기 이해와 생활 관리 참고용이에요. 몸에 이상이 있으면 꼭 의료진과 상담하세요. 신장 질환·알레르기·특이체질이거나 임신·수유 중, 약을 복용 중이면 식품·차 조절 전에 의사·약사와 상담하세요.</p>`;
+  $('careList').innerHTML = renderCareList(res);
 
   $('resultWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
