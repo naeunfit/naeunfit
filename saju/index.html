@@ -428,7 +428,7 @@ input:focus, select:focus {
 .habit-h.no { color: var(--seal); }
 .habit-list { margin: 0; padding-left: 15px; display: flex; flex-direction: column; gap: 4px; }
 .habit-list li { font-size: 12.5px; color: var(--ink-sub); line-height: 1.45; }
-.cd-row { display: grid; grid-template-columns: 92px 1fr; gap: 8px; padding: 7px 0; border-top: 1px dashed var(--line); }
+.cd-row { display: grid; grid-template-columns: 104px 1fr; gap: 8px; padding: 7px 0; border-top: 1px dashed var(--line); }
 .cd-row:first-of-type { border-top: none; padding-top: 4px; }
 .cd-k { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
 .cd-v { font-size: 12.5px; color: var(--ink-sub); line-height: 1.6; min-width: 0; }
@@ -1457,7 +1457,7 @@ function renderCareDetail(title, c) {
     <strong>${title}</strong>
     <div class="cd-row"><span class="cd-k">💧 수분·차</span><div class="cd-v"><b>${escT(c.water.daily)}</b><br>${c.water.timing.map(t => '· ' + escT(t)).join('<br>')}<br>🍵 추천 차: ${escT(c.water.tea)}<br><span class="cd-caution">⚠ ${escT(c.water.caution)}</span></div></div>
     <div class="cd-row"><span class="cd-k">😴 수면·회복</span><div class="cd-v"><span class="cd-warn">주의 패턴: ${escT(c.sleep.warn)}</span><br>${c.sleep.tips.map(t => '· ' + escT(t)).join('<br>')}</div></div>
-    <div class="cd-row"><span class="cd-k">🧠 스트레스·컨디션</span><div class="cd-v"><b>몸이 보내는 신호</b>: ${c.stress.signs.map(s => escT(s)).join(' / ')}<br><b>3분 리셋</b>: ${escT(c.stress.reset)}</div></div>
+    <div class="cd-row"><span class="cd-k">🧠 스트레스</span><div class="cd-v"><b>몸이 보내는 신호</b>: ${c.stress.signs.map(s => escT(s)).join(' / ')}<br><b>3분 리셋</b>: ${escT(c.stress.reset)}</div></div>
     <div class="cd-row"><span class="cd-k">🏃 운동</span><div class="cd-v"><b>추천</b>: ${c.exercise.rec.map(s => escT(s)).join(' / ')}<br><b>주의</b>: ${c.exercise.avoid.map(s => escT(s)).join(' / ')}</div></div>
     <div class="cd-row"><span class="cd-k">🕐 하루 루틴</span><div class="cd-v">${tl.map(p => `<b>${p[0]}</b> ${escT(p[1])}`).join('<br>')}</div></div>
   </div>`;
