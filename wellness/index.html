@@ -465,6 +465,14 @@ button:focus-visible, input:focus-visible { outline: 3px solid #7FB89B; outline-
   box-shadow: 0 -6px 18px rgba(20, 42, 30, 0.06);
 }
 .cta-inner { max-width: 560px; margin: 0 auto; }
+.cta-note {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-mute);
+}
 
 /* ---------- Result view ---------- */
 .result { padding-top: 26px; }
@@ -493,6 +501,21 @@ button:focus-visible, input:focus-visible { outline: 3px solid #7FB89B; outline-
 }
 .result-title:focus { outline: none; }
 .result-sub { margin: 8px 0 0; font-size: 16px; font-weight: 500; color: var(--ink-sub); line-height: 1.55; }
+
+.sent-badge {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--mint-line);
+  border-radius: 14px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+}
+.sent-badge.is-sending { background: var(--mint-2); border-color: var(--line); color: var(--ink-sub); }
+.sent-badge.is-fail { background: var(--amber-bg); border-color: #E8CF9A; color: var(--amber); }
 
 .summary-box {
   margin: 0;
@@ -529,7 +552,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #7FB89B; outline-
 
 /* ---------- Footer ---------- */
 .foot {
-  padding: 26px 16px calc(112px + env(safe-area-inset-bottom));
+  padding: 26px 16px calc(138px + env(safe-area-inset-bottom));
   text-align: center;
 }
 body.result-mode .foot { padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
@@ -942,6 +965,8 @@ body.modal-open { overflow: hidden; }
       <p class="result-sub">아래 내용을 복사해서 카톡으로 보내주시면<br>함께 첫 습관부터 시작해요.</p>
     </div>
 
+    <p class="sent-badge" id="sentBadge" role="status" aria-live="polite" hidden></p>
+
     <div class="summary-box" id="summaryBox" aria-label="결과 요약"></div>
 
     <button type="button" class="btn-primary btn-copy" id="copyBtn">
@@ -967,6 +992,7 @@ body.modal-open { overflow: hidden; }
 <div class="cta-bar" id="ctaBar">
   <div class="cta-inner">
     <button type="button" class="btn-primary" id="submitBtn">결과 정리하기</button>
+    <p class="cta-note">결과 정리하기를 누르면 코치님께 자동으로 전송돼요</p>
   </div>
 </div>
 
@@ -1016,6 +1042,87 @@ body.modal-open { overflow: hidden; }
   var fallbackNote = $('#fallbackNote');
   var editBtn = $('#editBtn');
   var toastEl = $('#toast');
+  var sentBadge = $('#sentBadge');
+
+  /* ---------- 구글 시트 자동 제출 (Apps Script 웹 앱) ---------- */
+  var SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz0pqQ0Mq-h2njJFq33lWRPbscPXKgzeO-GEogcIZ_MUFprvn-a5G1Ib_F_KhpwXL4CpA/exec';
+  var SHEET_TOKEN = 'naeunfit-wellness-2026'; // 웹 앱 코드(SHARED_TOKEN)와 같은 값
+  var lastSheetSummary = '';
+  var lastSheetStatus = '';
+
+  function buildSheetData(summaryText) {
+    var p = calcProtein();
+    var rows = $$('.row-card').map(function (card) {
+      return {
+        real: pressedText('.seg[data-part="real"]', card),
+        aware: pressedText('.seg[data-part="aware"]', card)
+      };
+    });
+    var gomins = $$('#gominChips .chip[aria-pressed="true"]').map(function (c) {
+      return c.getAttribute('data-value');
+    });
+    return {
+      token: SHEET_TOKEN,
+      name: nameInput.value.trim(),
+      contact: contactInput.value.trim(),
+      date: dateInput.value || '',
+      want: pressedText('#wantGrid'),
+      memo: memoInput.value.trim(),
+      rows: rows,
+      weight: p.valid ? p.wText : '',
+      proteinDay: p.valid ? (p.low + '~' + p.high + 'g') : '',
+      proteinMeal: p.valid ? (p.meal + 'g') : '',
+      gomin: gomins,
+      habit: habitInput.value.trim(),
+      promise: promiseBtn.getAttribute('aria-pressed') === 'true',
+      summary: summaryText || ''
+    };
+  }
+
+  function renderSheetBadge(status) {
+    lastSheetStatus = status;
+    if (status === 'ok') {
+      sentBadge.className = 'sent-badge';
+      sentBadge.textContent = '✅ 코치님께 자동 전달됐어요!';
+      sentBadge.hidden = false;
+    } else if (status === 'sending') {
+      sentBadge.className = 'sent-badge is-sending';
+      sentBadge.textContent = '코치님께 전달하고 있어요…';
+      sentBadge.hidden = false;
+    } else if (status === 'fail') {
+      sentBadge.className = 'sent-badge is-fail';
+      sentBadge.textContent = '자동 전달이 안 됐어요. 아래 결과를 복사해 카톡으로 보내주세요.';
+      sentBadge.hidden = false;
+    } else {
+      sentBadge.className = 'sent-badge';
+      sentBadge.textContent = '';
+      sentBadge.hidden = true;
+    }
+  }
+
+  function sendToSheet(summaryText) {
+    if (!summaryText) { renderSheetBadge(''); return; }
+    if (summaryText === lastSheetSummary) { renderSheetBadge(lastSheetStatus || 'ok'); return; } // 같은 결과 중복 저장 방지
+    if (!SHEET_WEB_APP_URL) { renderSheetBadge(''); return; }
+    lastSheetSummary = summaryText;
+    renderSheetBadge('sending');
+    try {
+      // Content-Type을 text/plain으로 보내면 사전 요청(preflight) 없이 바로 전송된다 (Apps Script 호환)
+      fetch(SHEET_WEB_APP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(buildSheetData(summaryText)),
+        keepalive: true
+      }).then(function () {
+        if (lastSheetSummary === summaryText) renderSheetBadge('ok');
+      }, function () {
+        if (lastSheetSummary === summaryText) renderSheetBadge('fail');
+      });
+    } catch (err) {
+      renderSheetBadge('fail');
+    }
+  }
 
   var pendingMiss = [];
   var savedScroll = 0;
@@ -1267,6 +1374,7 @@ body.modal-open { overflow: hidden; }
   function showResult() {
     savedScroll = window.scrollY || window.pageYOffset || 0;
     summaryBox.textContent = buildSummary();
+    sendToSheet(summaryBox.textContent);
     fallbackNote.hidden = true;
     copyHint.textContent = '복사한 뒤 카톡 대화창에 붙여넣기 해주세요.';
     resetCopyBtn();
